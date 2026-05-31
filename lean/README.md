@@ -265,40 +265,8 @@ SDD to its declarative DISPONTE marginal.
 (NeSy 2025)](https://arxiv.org/abs/2507.11357) for the SROIQ-WMC
 setting.
 
-* **Necessary side (Theorem 11).**  Under the universal
-  conditionally independent (UCI) perception class `p_μ(c) = ∏ μ_i^{c_i}
-  (1-μ_i)^{1-c_i}`, no UCI distribution can weakly represent an
-  RS mixture whose support is not the cover of an implicant of the
-  constraint.  For SROIQ queries `SatC R (selectedAxiomsS O ·) C D`,
-  the implicants are exactly the *justifications* (minimal
-  axiom subsets entailing `C ⊑ D`), which are decidable and finite.
-
-* **Positive complement.**  Every RS mixture *is* representable in
-  the mixture-of-UCI family `p_Just(c) = Σ_k π_k · UCI(μ_k)(c)` via
-  deterministic-marginal cells (one per remapping).  This is the
-  theoretical floor for any "single-trained-model RS-aware
-  perception" architecture.
-
-Together the two theorems jointly characterise the RS-awareness
-gap: it is the gap between UCI and mixture-of-UCI, in a way that
-respects exactly the symbolic structure SROIQ's saturation gives
-us.  The MOOSE Python implementation of the mixture-of-UCI
-architecture is `experiments/run_kinship_sroiq.py` and
-`experiments/run_disjunction_sroiq.py` in the MOOSE repository.
-
 ## Provenance
 
-These modules form the verification layer of the **MOOSE**
-neuro-symbolic reasoner, the NeSy 2026 submission "NeSy over OWL 2
-DL: compiling SROIQ ontologies to SDDs for differentiable WMC"
-(KAUST Bio-Ontology Research Group).  The Python implementation
-lives in the parent [MOOSE
-repository](https://github.com/bio-ontology-research-group/moose);
-this repository is its `proofs/lean-elk-sdd/` submodule.
-
-Earlier KDD-style usage of the EL fragment alone is preserved in
-`ELKSDD.MiniEL` / `ELKSDD.EL` / `ELKSDD.SDD`.
-
-## License
-
-Apache 2.0.  See [LICENSE](LICENSE).
+This Lean development accompanies the OWL 2 DL reasoner work; the Python
+implementation (the runnable reasoner and WMC training loop) is in the `moose/`
+package in this repository and is the reference for runtime behaviour.
