@@ -1,0 +1,29 @@
+{
+  "n_atoms": 69,
+  "sdd_size": 3137,
+  "model_count": 4884,
+  "independent": {
+    "n": 64,
+    "joint_wmc": 2.4746031364882585e-16,
+    "latent_nll": 7.123862599456674,
+    "joint_brier": 0.10765750078453078,
+    "mode_accuracy": 0.0,
+    "correct_mode_match": 0.0
+  },
+  "wmc": {
+    "n": 64,
+    "joint_wmc": 0.7488528424873948,
+    "latent_nll": 20.13439363440967,
+    "joint_brier": 0.14744412803503978,
+    "mode_accuracy": 1.0,
+    "correct_mode_match": 0.234375
+  },
+  "just_wmc": {
+    "n": 64,
+    "joint_wmc": 2.0626887861279436e-08,
+    "latent_nll": 7.706770463552689,
+    "joint_brier": 0.09657417086110624,
+    "mode_accuracy": 1.0,
+    "correct_mode_match": 0.15625
+  }
+}

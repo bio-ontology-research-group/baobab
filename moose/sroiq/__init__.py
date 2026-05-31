@@ -1,0 +1,50 @@
+"""SROIQ-target moose: a consequence-based, ALCHOQ-first extension of
+the EL++ moose codebase to OWL 2 DL (target fragment: ALCHOQ; full
+ALCHOIQ⁺ deferred to follow-up work).
+
+The architecture mirrors ``moose.elpp`` but with three changes:
+
+1. **Disjunctive heads.** The clausal language permits non-Horn heads,
+   so the saturation output is a CNF rather than a definite Horn
+   program. :mod:`moose.sroiq.dlclauses` carries the relevant data
+   structures.
+
+2. **Equality as a first-class atom.** Nominals (``{a}``) and at-most
+   number restrictions (``≤n R.C``) induce equalities between
+   individuals; the calculus treats ``t₁ ≈ t₂`` as a literal in the
+   clausal language and emits the congruence axioms during grounding.
+   See :mod:`moose.sroiq.dlclauses` for the literal types.
+
+3. **Auxiliary constants.** The consequence-based calculus of
+   Tena Cucala (DPhil thesis, Oxford) introduces structured auxiliary
+   constants ``o_ρ`` to materialise the at-most-``n`` witnesses created
+   by number restrictions. The set of such constants is bounded by the
+   calculus parameter ``Λ`` on the maximum length of the nominal label
+   ``ρ``; this gives termination without needing HermiT-style anywhere
+   pairwise blocking.
+
+Module layout (top-down):
+
+* :mod:`moose.sroiq.syntax`         — OWL/DL concept and role syntax,
+                                       ABox/TBox/RBox dataclasses.
+* :mod:`moose.sroiq.dlclauses`      — context atoms and clauses.
+* :mod:`moose.sroiq.normalisation`  — syntax → DL-clauses (structural
+                                       transformation à la
+                                       Motik–Shearer–Horrocks 2009).
+* :mod:`moose.sroiq.cb_saturation`  — consequence-based saturation
+                                       (Tena Cucala calculus; ALCH
+                                       only in this initial cut).
+* :mod:`moose.sroiq.grounding`      — finite-domain grounding of the
+                                       saturated clause set; emits
+                                       propositional CNF.
+* :mod:`moose.sroiq.compile_sdd`    — SDD backend via PySDD (re-uses
+                                       the existing EL++ compiler).
+* :mod:`moose.sroiq.compile_d4`     — d-DNNF backend via D4
+                                       (planned; required for the
+                                       ALCHOQ target).
+
+See the top-level ``SROIQ-PLAN.md`` (§11) for the strategic decisions
+that shape this layout.
+"""
+
+from __future__ import annotations

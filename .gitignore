@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# editor/watcher numbered backups
+*.[0-9]
+
+# Lean build tree
+/lean/.lake/
+*.olean
+
+# OS / editor
+.DS_Store
+*.swp
+
+# Local scratch (reference runs in results/*_rerun.json ARE tracked)
+*.log
