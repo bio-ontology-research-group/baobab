@@ -1,0 +1,50 @@
+Prefix(:=<http://moose.bio/mnist#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
+Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
+Prefix(xml:=<http://www.w3.org/XML/1998/namespace>)
+Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
+
+# Companion to mnist_sroiq.ofn that isolates the two features the
+# two-individual domain cannot instantiate: the role chain
+# (succ o succ ⊑ plusTwo, which needs a third individual to fire) and
+# the nominal (TheZero == {zeroProto}). Mirrors kinship_chain.ofn.
+# Compiled over the 3-individual domain (a, b, zeroProto).
+
+Ontology(<http://moose.bio/mnist-chain>
+
+Declaration(Class(:Number))
+Declaration(Class(:Zero))
+Declaration(Class(:One))
+Declaration(Class(:Two))
+Declaration(Class(:Three))
+Declaration(Class(:Four))
+Declaration(Class(:TheZero))
+
+Declaration(ObjectProperty(:succ))
+Declaration(ObjectProperty(:plusTwo))
+
+Declaration(NamedIndividual(:zeroProto))
+
+SubClassOf(:Zero :Number)
+SubClassOf(:One :Number)
+SubClassOf(:Two :Number)
+SubClassOf(:Three :Number)
+SubClassOf(:Four :Number)
+DisjointClasses(:Zero :One :Two :Three :Four)
+
+# Successor arithmetic (universal, function-free).
+SubClassOf(:Zero ObjectAllValuesFrom(:succ :One))
+SubClassOf(:One ObjectAllValuesFrom(:succ :Two))
+SubClassOf(:Two ObjectAllValuesFrom(:succ :Three))
+SubClassOf(:Three ObjectAllValuesFrom(:succ :Four))
+SubClassOf(:Four ObjectAllValuesFrom(:succ :Zero))
+
+# The two-step chain: plusTwo(a,c) follows from succ(a,b), succ(b,c).
+SubObjectPropertyOf(ObjectPropertyChain(:succ :succ) :plusTwo)
+
+# Nominal: the class TheZero is exactly the prototype individual.
+EquivalentClasses(:TheZero ObjectOneOf(:zeroProto))
+ClassAssertion(:Zero :zeroProto)
+
+)

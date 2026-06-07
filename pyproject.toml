@@ -5,14 +5,19 @@ description = "Neuro-symbolic learning over OWL 2 DL via consequence-based compi
 requires-python = ">=3.11"
 dependencies = [
   "torch",
+  "torchvision",
   "pysdd",
   "py-horned-owl>=1.4",
   "numpy",
+  "pillow",
 ]
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["el_to_sdd"]
 
 [tool.setuptools.packages.find]
 include = ["moose", "moose.*"]

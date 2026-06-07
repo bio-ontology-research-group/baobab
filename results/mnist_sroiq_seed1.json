@@ -1,0 +1,22 @@
+{
+  "seed": 1,
+  "n_atoms": 114,
+  "sdd_size": 7290,
+  "model_count": 5318180864,
+  "keep_p": 0.5,
+  "epochs": 8,
+  "independent": {
+    "property_acc": 0.994875,
+    "digit_acc": 0.2395,
+    "latent_acc": 0.3942,
+    "violation": 0.859,
+    "mean_wmc": 7.19226596965758e-30
+  },
+  "wmc": {
+    "property_acc": 0.99525,
+    "digit_acc": 0.9955,
+    "latent_acc": 0.9978,
+    "violation": 0.009,
+    "mean_wmc": 9.675212602188515e-29
+  }
+}

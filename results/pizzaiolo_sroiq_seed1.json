@@ -1,0 +1,26 @@
+{
+  "seed": 1,
+  "encoder": "resnet",
+  "n_atoms": 99,
+  "sdd_size": 903,
+  "model_count": 1048580,
+  "n_train": 720,
+  "n_eval": 240,
+  "epochs": 15,
+  "independent": {
+    "pizza_acc": 1.0,
+    "topping_acc": 0.4421875,
+    "property_acc": 0.4,
+    "latent_acc": 0.43375,
+    "violation": 1.0,
+    "mean_wmc": 9.606495132397416e-30
+  },
+  "wmc": {
+    "pizza_acc": 1.0,
+    "topping_acc": 1.0,
+    "property_acc": 1.0,
+    "latent_acc": 1.0,
+    "violation": 0.0,
+    "mean_wmc": 2.115704736528978e-23
+  }
+}

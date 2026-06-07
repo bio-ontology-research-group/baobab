@@ -1,0 +1,256 @@
+{
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "sdd_size": 4575,
+  "model_count": 43302912,
+  "n_atoms": 104,
+  "labeled": {
+    "independent": {
+      "latent_concept_acc": {
+        "mean": 0.484375,
+        "std": 0.0517347522600886
+      },
+      "constraint_violation_rate": 1.0,
+      "per_feature": {
+        "inverse": 0.2,
+        "chain": 0.0,
+        "transitive": 0.5,
+        "hierarchy": 0.3,
+        "symmetric": 0.2,
+        "reflexive": 0.5,
+        "nominal": 0.9,
+        "complement": 0.2,
+        "cardinality": 0.4,
+        "universal": 0.6,
+        "self": 0.0
+      }
+    },
+    "wmc": {
+      "latent_concept_acc": {
+        "mean": 0.8421052631578947,
+        "std": 0.0
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 1.0,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 1.0,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 1.0,
+        "cardinality": 1.0,
+        "universal": 1.0,
+        "self": 0.0
+      }
+    },
+    "bears_mean": {
+      "latent_concept_acc": {
+        "mean": 0.7661184210526316,
+        "std": 0.0702470166754472
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 0.9046875,
+        "chain": 0.0,
+        "transitive": 0.9109375,
+        "hierarchy": 0.9109375,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 0.9046875,
+        "complement": 0.6,
+        "cardinality": 0.6953125,
+        "universal": 0.9046875,
+        "self": 0.0
+      }
+    },
+    "bears_oracle": {
+      "latent_concept_acc": {
+        "mean": 0.9789473684210526,
+        "std": 0.025784102555612427
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 1.0,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 1.0,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 1.0,
+        "cardinality": 1.0,
+        "universal": 1.0,
+        "self": 0.0
+      }
+    },
+    "just_mix": {
+      "latent_concept_acc": {
+        "mean": 0.8421052631578947,
+        "std": 0.057655006053175396
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 1.0,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 1.0,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 0.9,
+        "cardinality": 0.9,
+        "universal": 1.0,
+        "self": 0.0
+      }
+    },
+    "just_oracle": {
+      "latent_concept_acc": {
+        "mean": 0.9263157894736842,
+        "std": 0.027173521615872855
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 1.0,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 1.0,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 1.0,
+        "cardinality": 1.0,
+        "universal": 1.0,
+        "self": 0.0
+      }
+    }
+  },
+  "ambiguous": {
+    "independent": {
+      "latent_concept_acc": {
+        "mean": 0.5157894736842106,
+        "std": 0.05293498076287223
+      },
+      "constraint_violation_rate": 0.978125,
+      "per_feature": {
+        "inverse": 0.10625,
+        "chain": 0.0,
+        "transitive": 0.4,
+        "hierarchy": 0.3,
+        "symmetric": 0.0,
+        "reflexive": 0.6,
+        "nominal": 0.90625,
+        "complement": 0.2,
+        "cardinality": 0.4,
+        "universal": 0.7,
+        "self": 0.0
+      }
+    },
+    "wmc": {
+      "latent_concept_acc": {
+        "mean": 0.7789473684210526,
+        "std": 0.0515682051112248
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 0.8,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 0.8,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 0.7,
+        "cardinality": 0.8,
+        "universal": 0.9,
+        "self": 0.0
+      }
+    },
+    "bears_mean": {
+      "latent_concept_acc": {
+        "mean": 0.7268092105263158,
+        "std": 0.08215357626719791
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 0.7,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 0.8,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 0.9,
+        "complement": 0.4046875,
+        "cardinality": 0.6890625,
+        "universal": 0.9046875,
+        "self": 0.0
+      }
+    },
+    "bears_oracle": {
+      "latent_concept_acc": {
+        "mean": 0.9894736842105263,
+        "std": 0.02105263157894739
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 0.9046875,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 1.0,
+        "symmetric": 1.0,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 1.0,
+        "cardinality": 1.0,
+        "universal": 1.0,
+        "self": 0.0
+      }
+    },
+    "just_mix": {
+      "latent_concept_acc": {
+        "mean": 0.8631578947368421,
+        "std": 0.025784102555612427
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 1.0,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 1.0,
+        "symmetric": 0.6,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 1.0,
+        "cardinality": 1.0,
+        "universal": 1.0,
+        "self": 0.0
+      }
+    },
+    "just_oracle": {
+      "latent_concept_acc": {
+        "mean": 0.946875,
+        "std": 0.032512582797529416
+      },
+      "constraint_violation_rate": 0.0,
+      "per_feature": {
+        "inverse": 1.0,
+        "chain": 0.0,
+        "transitive": 1.0,
+        "hierarchy": 1.0,
+        "symmetric": 0.8,
+        "reflexive": 1.0,
+        "nominal": 1.0,
+        "complement": 1.0,
+        "cardinality": 1.0,
+        "universal": 1.0,
+        "self": 0.0
+      }
+    }
+  }
+}
