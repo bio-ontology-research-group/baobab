@@ -29,9 +29,6 @@ results/               reference 5-seed outputs of every paper table (*_multisee
 lean/                  Lean 4 development (ELKSDD/), foundation-only audited proofs
 ```
 
-> The package import root is `moose`; this is an internal module name only and carries
-> no identifying information.
-
 ## Install
 
 ```sh
