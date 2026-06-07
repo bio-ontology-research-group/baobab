@@ -57,33 +57,36 @@ behind the paper tables; aggregate them with
 ### Real-image perception (paper Table, Section 6.1)
 
 ```sh
-# MNIST-SROIQ — real MNIST digits (0-4) through a CNN over a succ(a,b) ABox;
-# role-axis SROIQ (universal/inverse/transitive/functional/qualified-cardinality/...).
+# MNIST-SROIQ — real MNIST digits (0-4) through a CNN over a succ(a,b) ABox.
+# The ontology exercises EVERY distinctive SROIQ feature. Two regimes per run:
+#   grounded (#RS=1): succ + Number + 50% parity revealed -> digits recovered.
+#   under-determined (#RS=5): succ + Number only -> 5 cyclic relabelings, a
+#                             real-image reasoning shortcut the constraint can't break.
 for s in 0 1 2 3 4; do
   python experiments/run_mnist_sroiq.py --seed $s \
-    --out experiments/results/mnist_sroiq_seed$s.json
+    --out experiments/results/mnist_rs_seed$s.json
 done
-#   Independent: digit 0.19 (chance 0.20)  latent 0.39  violation 0.80
-#   WMC        : digit 0.99               latent 1.00  violation 0.02
+#   grounded  Independent: digit 0.16  WMC: digit 0.99 viol 0.02 ECE 0.00
+#   under-det Independent: digit 0.20  WMC: digit 0.19 viol 0.82 ECE 0.14 (#RS=5)
 
 # Pizzaiolo-SROIQ — synthetically rendered pizza images through a frozen ResNet-18 + linear head;
-# concept-axis SROIQ (complement, genuine disjunction).
+# concept-axis SROIQ (complement, genuine disjunction); the larger real ontology (26 classes).
 for s in 0 1 2 3 4; do
   python experiments/run_pizzaiolo_sroiq.py --seed $s --encoder resnet \
     --out experiments/results/pizzaiolo_sroiq_seed$s.json
 done
 #   Independent: topping 0.45  property 0.46  latent 0.45  violation 1.00
 #   WMC        : topping 1.00  property 1.00  latent 1.00  violation 0.00
+
+# Pizza scaling — SDD size + compile time vs |Delta| (concept-axis individuals
+# are independent; monolithic compile blows up, per-individual compile is linear).
+python experiments/run_pizza_scaling.py --sizes 1 2 3
+#   |D|=1 sdd~0.9k 0.1s ; |D|=2 sdd~5.5k 1s ; |D|=3 sdd~41k 88s
 ```
 
-### Feature-coverage and reasoning-shortcut benchmarks
+### Reasoning-shortcut calibration benchmark
 
 ```sh
-# Kinship-SROIQ — every distinctive SROIQ role-axiom shape in one ABox.
-python experiments/run_kinship_sroiq.py
-#   Independent latent 0.48 (viol 1.0) ; WMC 0.84 (viol 0.0)
-#   BEARS-WMC mean 0.77 / best-of-K 0.98 ; JustWMC mix 0.84 / oracle 0.93
-
 # Disjunction-SROIQ — RS-genuine: latents admit four equiprobable consistent modes.
 python experiments/run_disjunction_multiseed.py
 #   latent NLL (Bayes-optimal 4.16): Independent 6.94 ; Semantic Loss / DeepProbLog 17.2

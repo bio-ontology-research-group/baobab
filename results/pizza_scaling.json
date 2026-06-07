@@ -1,0 +1,26 @@
+{
+  "onto": "pizzaiolo_sroiq.ofn",
+  "rows": [
+    {
+      "n_individuals": 1,
+      "n_atoms": 99,
+      "sdd_size": 908,
+      "model_count": 1048580.0,
+      "compile_s": 0.08969879150390625
+    },
+    {
+      "n_individuals": 2,
+      "n_atoms": 200,
+      "sdd_size": 5550,
+      "model_count": 1099520016400.0,
+      "compile_s": 0.9459824562072754
+    },
+    {
+      "n_individuals": 3,
+      "n_atoms": 303,
+      "sdd_size": 41465,
+      "model_count": 1.152934698796712e+18,
+      "compile_s": 88.27717447280884
+    }
+  ]
+}

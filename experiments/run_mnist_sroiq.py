@@ -10,19 +10,29 @@ number-restriction axioms.
 
 The same per-image CNN (:class:`MnistEncoder`) runs once per image; its
 per-concept logits are scattered into the SDD atom positions for ``a`` and
-``b``. Supervision reveals a random subset of the *property* atoms
-(Even/Odd/Prime/Composite) at their true values plus the structural
-evidence ``succ(a,b)``, ``Number(a)``, ``Number(b)`` -- the *digit
-identity is never supervised*. The encoder must recover both digits by
-propagating the observed properties through the ontology.
+``b``. The *digit identity is never supervised directly*; the encoder must
+recover it by propagating the evidence through the ontology.
 
-This is the real-perception analogue of the synthetic Kinship benchmark:
-it demonstrates that the SROIQ-to-SDD compilation drives a genuine image
-encoder, not a hand-built feature vector (the point on which we depart
-from prior DL-to-circuit compilers, which report no real perception).
+We run two supervision regimes over the same circuit, exercising both
+*concept* and *role* assertions as evidence:
 
-Two methods:
-  * ``independent`` -- BCE on revealed property atoms only (no ontology).
+  * ``grounded`` -- evidence = the role assertion ``succ(a,b)`` plus the
+    concept assertions ``Number(a)``, ``Number(b)`` and a random subset of
+    parity/primality. The digits are then pinned (``#RS = 1``) and WMC
+    recovers them from perception alone.
+  * ``rs`` -- evidence = ``succ(a,b)`` + ``Number`` only (no parity). The
+    universal/inverse/functional axioms now admit the five cyclic
+    relabelings of 0..4 (``#RS = 5``): WMC still drives the constraint
+    violation to zero, but onto an arbitrary relabeling, so digit accuracy
+    stays at chance with high concept ECE -- the reasoning shortcut the
+    independence assumption induces. A single grounding atom collapses it.
+
+This demonstrates that the SROIQ-to-SDD compilation drives a genuine image
+encoder, not a hand-built feature vector (the point on which we depart from
+prior DL-to-circuit compilers, which report no real perception).
+
+Two methods per regime:
+  * ``independent`` -- BCE on revealed concept atoms only (no ontology).
   * ``wmc``         -- BCE + evidence-conditioned semantic loss (eq. wmc-loss).
 
 Usage::
@@ -43,6 +53,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
+import rs_metrics as rsm
 from baobab.nesy.wmc_layer import WmcLayer
 from baobab.sroiq import dlclauses as dlc
 from baobab.sroiq.compile_sdd import compile_to_sdd
@@ -63,6 +74,27 @@ INDIVIDUALS = ("a", "b")
 
 def digit_props(d: int) -> dict[str, bool]:
     return {"Even": d % 2 == 0, "Odd": d % 2 == 1, "Prime": d in (2, 3), "Composite": d == 4}
+
+
+def count_rs(bundle: "Bundle", evidence: dict[str, bool]) -> int:
+    """#RS: distinct digit-identity completions of (a, b) consistent with the
+    hard evidence.  Digits are mutually exclusive (DisjointClasses), so each
+    completion is a one-hot pair (da, db); we test all 25 pairs for consistency
+    by clamping the digit one-hots plus the evidence and asking whether the
+    conditioned WMC is positive (i.e. the partial assignment extends to a model).
+    >1 means the task admits reasoning shortcuts."""
+    cnt = 0
+    for da in range(N_DIGITS):
+        for db in range(N_DIGITS):
+            p = torch.full((1, bundle.n_atoms), 0.5)
+            for a, v in evidence.items():
+                p[0, bundle.atom_to_idx[a]] = 1.0 if v else 0.0
+            for i, d in enumerate(DIGITS):
+                p[0, bundle.concept_atom["a"][d]] = 1.0 if i == da else 0.0
+                p[0, bundle.concept_atom["b"][d]] = 1.0 if i == db else 0.0
+            if float(bundle.wmc(p)) > 0.0:
+                cnt += 1
+    return cnt
 
 
 # ---------------------------------------------------------------------------
@@ -212,7 +244,7 @@ def train_one(method: str, bundle: Bundle, d: Data, *, epochs: int, batch: int,
 @dataclass
 class Metrics:
     n: int; property_acc: float; digit_acc: float; latent_acc: float
-    violation: float; mean_wmc: float
+    violation: float; mean_wmc: float; concept_ece: float
 
 
 @torch.no_grad()
@@ -224,6 +256,8 @@ def evaluate(enc: MnistEncoder, bundle: Bundle, d: Data, device: str, batch: int
     struct = ("succ(a,b)", "Number(a)", "Number(b)")
     prop_c = prop_t = dig_c = dig_t = lat_c = lat_t = viol = 0
     wmc_sum = 0.0
+    ece_conf: list[float] = []   # confidence on each digit atom (concept ECE)
+    ece_ok: list[bool] = []
     for s in range(0, N, batch):
         sl = slice(s, min(s + batch, N))
         ia = d.img_a[sl].to(device); ib = d.img_b[sl].to(device)
@@ -238,9 +272,14 @@ def evaluate(enc: MnistEncoder, bundle: Bundle, d: Data, device: str, batch: int
             pred_d = torch.argmax(sig[:, digit_idx], dim=1)
             dig_c += int((pred_d == dig).sum()); dig_t += dig.numel()
             for di in range(N_DIGITS):
-                pred = sig[:, digit_idx[di]] > 0.5
+                p = sig[:, digit_idx[di]]
+                pred = p > 0.5
                 truth = (dig == di)
                 lat_c += int((pred == truth).sum()); lat_t += pred.numel()
+                # concept ECE: confidence max(p,1-p), correct iff prediction matches truth
+                conf = torch.maximum(p, 1.0 - p)
+                ok = (pred == truth)
+                ece_conf.extend(conf.tolist()); ece_ok.extend(ok.tolist())
         # soft predicted distribution conditioned on structural evidence
         probs = _probs_from_logits(sa, sb, bundle)
         sm = torch.zeros_like(probs)
@@ -260,8 +299,9 @@ def evaluate(enc: MnistEncoder, bundle: Bundle, d: Data, device: str, batch: int
         dec = dec * (1 - sm) + sm
         w = bundle.wmc(dec)
         viol += int((w <= 0.0).sum())
+    ece = rsm.expected_calibration_error(ece_conf, ece_ok)
     return Metrics(N, prop_c / max(prop_t, 1), dig_c / max(dig_t, 1),
-                   lat_c / max(lat_t, 1), viol / max(N, 1), wmc_sum / max(N, 1))
+                   lat_c / max(lat_t, 1), viol / max(N, 1), wmc_sum / max(N, 1), ece)
 
 
 def main():
@@ -281,22 +321,38 @@ def main():
     torch.manual_seed(args.seed)
     bundle = build_circuit()
     tr = _load_mnist(True); te = _load_mnist(False)
-    train = make_data(tr, args.n_train, args.keep_p, args.seed, bundle)
-    ev = make_data(te, args.n_eval, args.keep_p, 1000 + args.seed, bundle)
+
+    # Two supervision regimes over the SAME ontology / circuit:
+    #   grounded : evidence = role assertion succ(a,b) + concept assertions
+    #              Number(a),Number(b) + a random subset of parity/primality
+    #              -> the digits are pinned (#RS=1); WMC recovers them.
+    #   rs       : evidence = succ(a,b) + Number only (no concept labels)
+    #              -> the universal/inverse/functional axioms admit the 5 cyclic
+    #              relabelings (#RS=5); WMC satisfies the constraint but lands on
+    #              an arbitrary relabeling (the reasoning shortcut).
+    regimes = {"grounded": args.keep_p, "rs": 0.0}
+    struct_ev = {"succ(a,b)": True, "Number(a)": True, "Number(b)": True}
+    n_rs = count_rs(bundle, struct_ev)
+    print(f"#RS (digit completions under succ+Number only) = {n_rs}")
 
     out = {"seed": args.seed, "n_atoms": bundle.n_atoms, "sdd_size": bundle.circuit.size(),
-           "model_count": bundle.circuit.model_count(), "keep_p": args.keep_p, "epochs": args.epochs}
-    for method in ("independent", "wmc"):
-        t0 = time.time()
-        enc = train_one(method, bundle, train, epochs=args.epochs, batch=args.batch,
-                        lr=args.lr, sl_weight=args.sl_weight, seed=args.seed, device=args.device)
-        m = evaluate(enc, bundle, ev, args.device)
-        out[method] = {"property_acc": m.property_acc, "digit_acc": m.digit_acc,
-                       "latent_acc": m.latent_acc, "violation": m.violation,
-                       "mean_wmc": m.mean_wmc}
-        print(f"[seed {args.seed}] {method:11} {time.time()-t0:5.1f}s | "
-              f"prop={m.property_acc:.3f} digit={m.digit_acc:.3f} "
-              f"latent={m.latent_acc:.3f} viol={m.violation:.3f} wmc={m.mean_wmc:.2e}")
+           "model_count": bundle.circuit.model_count(), "keep_p": args.keep_p,
+           "epochs": args.epochs, "n_rs": n_rs}
+    for regime, keep_p in regimes.items():
+        train = make_data(tr, args.n_train, keep_p, args.seed, bundle)
+        ev = make_data(te, args.n_eval, keep_p, 1000 + args.seed, bundle)
+        out[regime] = {}
+        for method in ("independent", "wmc"):
+            t0 = time.time()
+            enc = train_one(method, bundle, train, epochs=args.epochs, batch=args.batch,
+                            lr=args.lr, sl_weight=args.sl_weight, seed=args.seed, device=args.device)
+            m = evaluate(enc, bundle, ev, args.device)
+            out[regime][method] = {"property_acc": m.property_acc, "digit_acc": m.digit_acc,
+                                   "latent_acc": m.latent_acc, "violation": m.violation,
+                                   "mean_wmc": m.mean_wmc, "concept_ece": m.concept_ece}
+            print(f"[seed {args.seed}] {regime:8} {method:11} {time.time()-t0:5.1f}s | "
+                  f"digit={m.digit_acc:.3f} latent={m.latent_acc:.3f} "
+                  f"viol={m.violation:.3f} ece={m.concept_ece:.3f} wmc={m.mean_wmc:.2e}")
 
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, indent=2))
