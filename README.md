@@ -16,7 +16,7 @@ perception network under partial ABox supervision.
 ## Layout
 
 ```
-moose/                 Python package (compiler + differentiable-WMC training layer)
+owl2dl_nesy/                 Python package (compiler + differentiable-WMC training layer)
   sroiq/               SROIQ normalisation, DL-clauses, consequence-based saturation,
                        ground-time hooks, grounding, SDD compilation, OWL loader
                        (pizza.owl is bundled here as package data)
@@ -123,7 +123,7 @@ lake build                # toolchain pinned in lean-toolchain
 
 ## Notes
 
-* The pedagogical Pizza ontology is bundled (`moose/sroiq/pizza.owl`); no external
+* The pedagogical Pizza ontology is bundled (`owl2dl_nesy/sroiq/pizza.owl`); no external
   reasoner is required to reproduce any experiment here.
 * The compiler stays in the hook-covered, function-free fragment on every benchmark, so
   grounding alone is faithful and the bounded saturation is provably unnecessary; the full

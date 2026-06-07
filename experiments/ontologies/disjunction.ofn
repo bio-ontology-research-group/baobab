@@ -1,4 +1,4 @@
-Prefix(:=<http://moose.bio/disjunction#>)
+Prefix(:=<http://owl2dl-nesy.example/disjunction#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
@@ -43,7 +43,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 #
 # A perception with K=4 mixture cells can place one head per mode.
 
-Ontology(<http://moose.bio/disjunction>
+Ontology(<http://owl2dl-nesy.example/disjunction>
 
 Declaration(Class(:Person))
 Declaration(Class(:Male))

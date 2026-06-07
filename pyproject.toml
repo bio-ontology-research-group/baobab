@@ -20,7 +20,7 @@ build-backend = "setuptools.build_meta"
 py-modules = ["el_to_sdd"]
 
 [tool.setuptools.packages.find]
-include = ["moose", "moose.*"]
+include = ["owl2dl_nesy", "owl2dl_nesy.*"]
 
 [tool.setuptools.package-data]
-"moose.sroiq" = ["*.owl"]
+"owl2dl_nesy.sroiq" = ["*.owl"]

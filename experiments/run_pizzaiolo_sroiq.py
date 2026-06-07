@@ -23,7 +23,7 @@ Two methods:
 
 Usage::
 
-    PYTHONPATH=sroiq-nesy:moose moose/.venv/bin/python \
+    PYTHONPATH=sroiq-nesy:owl2dl_nesy owl2dl_nesy/.venv/bin/python \
         sroiq-nesy/experiments/run_pizzaiolo_sroiq.py --seed 0 --epochs 12
 """
 
@@ -40,18 +40,18 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from moose.nesy.wmc_layer import WmcLayer
-from moose.sroiq import dlclauses as dlc
-from moose.sroiq.compile_sdd import compile_to_sdd
-from moose.sroiq.grounding import ground
-from moose.sroiq.normalisation import normalise
-from moose.sroiq.owl_loader import load_ontology
-from moose.nesy.perception import PizzaCnnEncoder, PizzaResnetEncoder
-from moose.data.pizzaiolo import (
+from owl2dl_nesy.nesy.wmc_layer import WmcLayer
+from owl2dl_nesy.sroiq import dlclauses as dlc
+from owl2dl_nesy.sroiq.compile_sdd import compile_to_sdd
+from owl2dl_nesy.sroiq.grounding import ground
+from owl2dl_nesy.sroiq.normalisation import normalise
+from owl2dl_nesy.sroiq.owl_loader import load_ontology
+from owl2dl_nesy.nesy.perception import PizzaCnnEncoder, PizzaResnetEncoder
+from owl2dl_nesy.data.pizzaiolo import (
     load_pizzaiolo, load_image,
     supervision_for_pizza_type, ground_truth_for_pizza,
 )
-from moose.ontologies.el.pizzaiolo import (
+from owl2dl_nesy.ontologies.el.pizzaiolo import (
     DEFAULT_PIZZAS, TOPPING_ORDER, collect_property_classes,
 )
 

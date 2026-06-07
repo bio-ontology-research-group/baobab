@@ -1,4 +1,4 @@
-"""Credal-set training loss for SROIQ-Moose.
+"""Credal-set training loss for SROIQ-OWL2DL-NeSy.
 
 Implements the loss formulation from ``SROIQ-PLAN.md`` §11.4: per-example
 ground truth is no longer a single latent assignment but the **consistent

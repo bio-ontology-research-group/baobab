@@ -25,7 +25,7 @@ What is implemented here:
 * The saturation loop :func:`saturate`.
 
 The simpler propositional pool saturator from
-:mod:`moose.sroiq.cb_saturation` remains available for the ALC subset
+:mod:`owl2dl_nesy.sroiq.cb_saturation` remains available for the ALC subset
 where context structure isn't needed.
 
 References

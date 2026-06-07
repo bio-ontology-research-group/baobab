@@ -43,12 +43,12 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from moose.nesy.wmc_layer import WmcLayer
-from moose.sroiq import dlclauses as dlc
-from moose.sroiq.compile_sdd import compile_to_sdd
-from moose.sroiq.grounding import ground
-from moose.sroiq.normalisation import normalise
-from moose.sroiq.owl_loader import load_ontology
+from owl2dl_nesy.nesy.wmc_layer import WmcLayer
+from owl2dl_nesy.sroiq import dlclauses as dlc
+from owl2dl_nesy.sroiq.compile_sdd import compile_to_sdd
+from owl2dl_nesy.sroiq.grounding import ground
+from owl2dl_nesy.sroiq.normalisation import normalise
+from owl2dl_nesy.sroiq.owl_loader import load_ontology
 
 ONTOLOGY_PATH = Path(__file__).resolve().parent / "ontologies" / "kinship.ofn"
 

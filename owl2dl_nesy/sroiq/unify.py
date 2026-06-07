@@ -1,6 +1,6 @@
 """First-order unification on DL-clause terms.
 
-Used by :mod:`moose.sroiq.cb_saturation` to resolve atoms whose terms
+Used by :mod:`owl2dl_nesy.sroiq.cb_saturation` to resolve atoms whose terms
 differ only by a variable binding. For ALC after structural clausification
 the terms in any clause are drawn from the finite alphabet
 ``Variable ∪ Individual ∪ AuxConstant ∪ FunctionTerm[(Variable | …)]`` —
@@ -15,7 +15,7 @@ mapping each variable to its instance.
 
 Soundness note: substituting variables out of an atom or clause is
 standard set-mapping; the resulting atom/clause is still a valid
-:class:`moose.sroiq.dlclauses.Atom` / :class:`ContextClause`, and the
+:class:`owl2dl_nesy.sroiq.dlclauses.Atom` / :class:`ContextClause`, and the
 free-variable count never increases.
 """
 

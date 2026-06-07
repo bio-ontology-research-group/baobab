@@ -5,7 +5,7 @@ benchmarks and writes ``<name>_multiseed.json`` with per-metric mean and
 std, plus a short printed summary for the paper tables.
 
 Run:
-    moose/.venv/bin/python sroiq-nesy/experiments/aggregate_image_results.py
+    owl2dl_nesy/.venv/bin/python sroiq-nesy/experiments/aggregate_image_results.py
 """
 
 from __future__ import annotations

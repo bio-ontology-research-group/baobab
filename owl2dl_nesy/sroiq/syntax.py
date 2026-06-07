@@ -2,8 +2,8 @@
 
 This is the *user-facing* representation of an ontology: ordinary OWL-shaped
 concept/role expressions and TBox/ABox/RBox axioms. Internal reasoning operates
-on the DL-clause normal form (:mod:`moose.sroiq.dlclauses`), which is produced
-by :mod:`moose.sroiq.normalisation`.
+on the DL-clause normal form (:mod:`owl2dl_nesy.sroiq.dlclauses`), which is produced
+by :mod:`owl2dl_nesy.sroiq.normalisation`.
 
 The target fragment is **full SROIQ**:
 

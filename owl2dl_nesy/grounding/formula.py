@@ -1,8 +1,8 @@
 """Tiny Boolean-formula AST shared by the grounder and the SDD compiler.
 
-The grounder in :mod:`moose.grounding.ground_horn` produces formulas in
+The grounder in :mod:`owl2dl_nesy.grounding.ground_horn` produces formulas in
 this AST so that it has no dependency on PySDD. The compiler in
-:mod:`moose.grounding.circuit` walks the AST to build an
+:mod:`owl2dl_nesy.grounding.circuit` walks the AST to build an
 ``SddManager``-resident node. Keeping the two phases decoupled means
 the grounder is trivially unit-testable without a Java/JVM/PySDD
 dependency, and lets us swap the back-end (e.g. for a d-DNNF compiler)

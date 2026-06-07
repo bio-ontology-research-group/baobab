@@ -43,14 +43,14 @@ import torch.nn.functional as F
 import torchvision
 from torch.utils.data import DataLoader, Dataset
 
-from moose.grounding.domain import Domain
-from moose.nesy.perception import MnistEncoder
-from moose.nesy.wmc_layer import WmcLayer
-from moose.sroiq import syntax as sx
-from moose.sroiq.cb_saturation import saturate
-from moose.sroiq.compile_sdd import compile_to_sdd
-from moose.sroiq.grounding import ground
-from moose.sroiq.normalisation import normalise
+from owl2dl_nesy.grounding.domain import Domain
+from owl2dl_nesy.nesy.perception import MnistEncoder
+from owl2dl_nesy.nesy.wmc_layer import WmcLayer
+from owl2dl_nesy.sroiq import syntax as sx
+from owl2dl_nesy.sroiq.cb_saturation import saturate
+from owl2dl_nesy.sroiq.compile_sdd import compile_to_sdd
+from owl2dl_nesy.sroiq.grounding import ground
+from owl2dl_nesy.sroiq.normalisation import normalise
 
 
 SEVEN_CLASS = 7

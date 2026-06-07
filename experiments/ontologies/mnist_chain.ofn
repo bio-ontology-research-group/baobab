@@ -1,4 +1,4 @@
-Prefix(:=<http://moose.bio/mnist#>)
+Prefix(:=<http://owl2dl-nesy.example/mnist#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
@@ -11,7 +11,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 # the nominal (TheZero == {zeroProto}). Mirrors kinship_chain.ofn.
 # Compiled over the 3-individual domain (a, b, zeroProto).
 
-Ontology(<http://moose.bio/mnist-chain>
+Ontology(<http://owl2dl-nesy.example/mnist-chain>
 
 Declaration(Class(:Number))
 Declaration(Class(:Zero))

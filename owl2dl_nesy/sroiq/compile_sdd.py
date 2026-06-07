@@ -1,8 +1,8 @@
-"""SDD backend for moose-SROIQ.
+"""SDD backend for owl2dl_nesy-SROIQ.
 
-Re-uses :func:`moose.grounding.circuit.compile_theory` directly — the
-grounder in :mod:`moose.sroiq.grounding` produces the same
-:class:`moose.grounding.ground_horn.GroundTheory` shape that the EL++
+Re-uses :func:`owl2dl_nesy.grounding.circuit.compile_theory` directly — the
+grounder in :mod:`owl2dl_nesy.sroiq.grounding` produces the same
+:class:`owl2dl_nesy.grounding.ground_horn.GroundTheory` shape that the EL++
 pipeline emits. This is the SDD entry point for the ALC / ALCH targets;
 the d-DNNF backend planned for the full ALCHOQ target will live alongside
 this one (``compile_d4.py``) once the calculus has been extended.

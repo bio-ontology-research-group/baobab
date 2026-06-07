@@ -1,11 +1,11 @@
-"""Load an OWL ontology into the SROIQ syntax of :mod:`moose.sroiq.syntax`.
+"""Load an OWL ontology into the SROIQ syntax of :mod:`owl2dl_nesy.sroiq.syntax`.
 
 This module is a thin translation layer on top of the
 `horned-owl <https://github.com/phillord/horned-owl>`__ parser, surfaced
 to Python as ``py_horned_owl``. Horned-owl handles every standard OWL 2
 serialisation (RDF/XML, OWL/XML, Functional Syntax, Manchester Syntax)
 in a single Rust-implemented parser; we map its structural axiom model
-into the dataclasses of :mod:`moose.sroiq.syntax`.
+into the dataclasses of :mod:`owl2dl_nesy.sroiq.syntax`.
 
 Construct coverage matches the SROIQ syntax module:
 
@@ -18,7 +18,7 @@ Construct coverage matches the SROIQ syntax module:
   variant collapses to a single nominal).
 * ``ObjectMinCardinality``, ``ObjectMaxCardinality`` — both unqualified
   and qualified (filler from horned-owl is ``owl:Thing`` for the
-  unqualified case, which we map to :class:`moose.sroiq.syntax.Top`).
+  unqualified case, which we map to :class:`owl2dl_nesy.sroiq.syntax.Top`).
 * ``ObjectExactCardinality(n R [C])`` — desugared to
   ``≥n R.C ⊓ ≤n R.C``.
 * ``ObjectInverseOf(R)`` in any role position.
@@ -155,7 +155,7 @@ _OWL_NOTHING = "http://www.w3.org/2002/07/owl#Nothing"
 
 
 def _iri_short(iri: str) -> str:
-    """Return the local part of an IRI for use as a moose identifier.
+    """Return the local part of an IRI for use as a owl2dl_nesy identifier.
 
     Falls back to the full IRI string if no fragment or path separator
     is present. The Pizza ontology is fully fragment-prefixed against

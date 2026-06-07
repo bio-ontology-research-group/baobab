@@ -3,7 +3,7 @@
 Loads the standard pedagogical Pizza ontology
 (``third_party/hermit-reasoner/examples/ontologies/pizza.owl``),
 projects it to a SROIQ-rich 28-concept subset (see
-:mod:`moose.sroiq.pizza_subset`), compiles the per-individual SDD,
+:mod:`owl2dl_nesy.sroiq.pizza_subset`), compiles the per-individual SDD,
 and trains a small MLP encoder under two regimes:
 
 * **Independent** — per-atom binary cross-entropy on the *observed*
@@ -49,12 +49,12 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from moose.nesy.wmc_layer import WmcLayer
-from moose.sroiq import dlclauses as dlc
-from moose.sroiq.compile_sdd import compile_to_sdd
-from moose.sroiq.grounding import ground
-from moose.sroiq.normalisation import normalise
-from moose.sroiq.pizza_subset import load_pizza_subset
+from owl2dl_nesy.nesy.wmc_layer import WmcLayer
+from owl2dl_nesy.sroiq import dlclauses as dlc
+from owl2dl_nesy.sroiq.compile_sdd import compile_to_sdd
+from owl2dl_nesy.sroiq.grounding import ground
+from owl2dl_nesy.sroiq.normalisation import normalise
+from owl2dl_nesy.sroiq.pizza_subset import load_pizza_subset
 
 
 # ---------------------------------------------------------------------------
@@ -158,7 +158,7 @@ def build_circuit(verbose: bool = True) -> TheoryBundle:
 def verify_topping_profiles(_: TheoryBundle) -> None:
     """Sanity-check the hand-coded :data:`PIZZA_TOPPINGS` against the
     Pizza axioms. Fails loudly if the source ontology changes."""
-    from moose.sroiq import syntax as sx
+    from owl2dl_nesy.sroiq import syntax as sx
     o = load_pizza_subset()
     expected: dict[str, set[str]] = {p: set() for p in PIZZA_NAMES}
     for ax in o.axioms:

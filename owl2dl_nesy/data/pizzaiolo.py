@@ -25,7 +25,7 @@ from typing import Iterable
 
 import torch
 
-from moose.ontologies.el.pizzaiolo import (
+from owl2dl_nesy.ontologies.el.pizzaiolo import (
     BASE_OF,
     PROPERTY_CLASSES,
     TOPPING_ORDER,
@@ -200,7 +200,7 @@ def ground_truth_for_pizza(record: PizzaRecord, pizzas: list[str]) -> dict[str, 
 
     Matches the encoder's output scope from
     ``build_pizzaiolo_el_ontology(pizzas)`` (see
-    ``moose/ontologies/el/pizzaiolo.py:114-`` and the
+    ``owl2dl_nesy/ontologies/el/pizzaiolo.py:114-`` and the
     ``concept_order`` documentation in ``run_pizzaiolo.py``):
 
     * 16 ``{Topping}(a)`` atoms (binarised from the CSV counts).

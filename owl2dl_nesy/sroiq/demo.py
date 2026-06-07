@@ -1,8 +1,8 @@
-"""End-to-end demonstration of the moose-SROIQ pipeline.
+"""End-to-end demonstration of the owl2dl_nesy-SROIQ pipeline.
 
-Run as ``python -m moose.sroiq.demo``. Prints each stage of the pipeline
+Run as ``python -m owl2dl_nesy.sroiq.demo``. Prints each stage of the pipeline
 for a small ALC ontology with a disjunctive axiom — the headline feature
-that the EL++ moose cannot handle.
+that the EL++ owl2dl_nesy cannot handle.
 """
 
 from __future__ import annotations

@@ -191,7 +191,7 @@ class PizzaResnetEncoder(nn.Module):
     """Frozen torchvision ResNet-18 backbone + trainable linear head.
 
     Expects images normalised with the ImageNet mean/std (see
-    ``moose.data.pizzaiolo.load_image``). The backbone is frozen so
+    ``owl2dl_nesy.data.pizzaiolo.load_image``). The backbone is frozen so
     only the final ``Linear(512, n_concepts)`` head receives gradients.
     """
 
