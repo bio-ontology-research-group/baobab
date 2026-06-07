@@ -1,7 +1,7 @@
-"""Pizzaiolo-SROIQ: real photographs through the SROIQ compilation pipeline.
+"""Pizzaiolo-SROIQ: synthetically rendered images through the SROIQ compilation pipeline.
 
 The Pizzaiolo dataset (Bourguin & Lewandowski 2023, CC-BY-4.0) provides
-real synthetic pizza *photographs* labelled with a named type, base,
+synthetically rendered pizza *images* labelled with a named type, base,
 country, and a 16-topping vector. We compile a SROIQ ontology over that
 exact vocabulary (``pizzaiolo_sroiq.ofn``, complement + disjunction on top
 of the deterministic type->topping profiles) and drive it with a genuine

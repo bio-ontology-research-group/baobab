@@ -66,7 +66,7 @@ done
 #   Independent: digit 0.19 (chance 0.20)  latent 0.39  violation 0.80
 #   WMC        : digit 0.99               latent 1.00  violation 0.02
 
-# Pizzaiolo-SROIQ — real pizza photographs through a frozen ResNet-18 + linear head;
+# Pizzaiolo-SROIQ — synthetically rendered pizza images through a frozen ResNet-18 + linear head;
 # concept-axis SROIQ (complement, genuine disjunction).
 for s in 0 1 2 3 4; do
   python experiments/run_pizzaiolo_sroiq.py --seed $s --encoder resnet \
