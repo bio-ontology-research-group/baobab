@@ -2,8 +2,8 @@
 
 Input
 -----
-A :class:`owl2dl_nesy.elpp.horn.HornProgram` produced by the ELK saturation +
-Horn translator, plus a :class:`owl2dl_nesy.grounding.domain.Domain` of named
+A :class:`baobab.elpp.horn.HornProgram` produced by the ELK saturation +
+Horn translator, plus a :class:`baobab.grounding.domain.Domain` of named
 individuals.
 
 Output
@@ -12,11 +12,11 @@ A :class:`GroundTheory` containing:
 
 * an ordered list of propositional atom names (concept and role
   groundings);
-* a list of :mod:`owl2dl_nesy.grounding.formula` formulas, one per ground
+* a list of :mod:`baobab.grounding.formula` formulas, one per ground
   clause schema.
 
 The conjunction of all formulas is exactly the propositional theory
-that the SDD compiler in :mod:`owl2dl_nesy.grounding.circuit` will compile.
+that the SDD compiler in :mod:`baobab.grounding.circuit` will compile.
 
 Encoding choices
 ----------------
@@ -37,7 +37,7 @@ Encoding choices
   ontology (e.g. the ``succ2`` chain in MNIST relational, where the
   10-cycle has no faithful representation in a 2-element carrier).
   Their semantic content is captured *exactly once*, at the TBox level,
-  by :class:`owl2dl_nesy.elpp.completion.Completion`, which uses NF3 to
+  by :class:`baobab.elpp.completion.Completion`, which uses NF3 to
   derive new concept-edges and feed them back into NF4 / R⊥ rules. At
   the propositional level we keep only the NF4 *closure* direction
   ``∃R.B ⊑ C``, which is the rule that propagates evidence from a
@@ -114,7 +114,7 @@ def ground(
     ----------
     program
         The schematic Horn program from
-        :func:`owl2dl_nesy.elpp.horn.to_horn`.
+        :func:`baobab.elpp.horn.to_horn`.
     domain
         The set of named individuals to ground over.
     axioms

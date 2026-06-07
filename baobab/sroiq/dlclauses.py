@@ -173,7 +173,7 @@ class ContextClause:
     Structurally identical to :class:`DLClause`; semantically a clause that
     has been derived by the calculus inside a specific *context* (a
     container indexed by a concept atom or by a nominal — see
-    :mod:`owl2dl_nesy.sroiq.cb_saturation`). We keep the type separate so the
+    :mod:`baobab.sroiq.cb_saturation`). We keep the type separate so the
     saturation engine can statically distinguish input clauses from derived
     ones.
     """

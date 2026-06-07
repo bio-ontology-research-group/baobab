@@ -2,7 +2,7 @@
 
 This module implements the saturation calculus of Kazakov, Krötzsch &
 Simančík (*The Incredible ELK*, JAR 2014, §4) for the EL++ fragment we
-need: NF1–NF7 from :mod:`owl2dl_nesy.elpp.axioms`. We follow ELK's design
+need: NF1–NF7 from :mod:`baobab.elpp.axioms`. We follow ELK's design
 choices closely:
 
 * **Contexts indexed by concepts.** ELK organises derivations into one
@@ -20,7 +20,7 @@ choices closely:
 * **Conclusions are TBox subsumptions, not ABox assertions.** Existential
   axioms ``A ⊑ ∃R.B`` create an *edge* from the context of ``A`` to the
   context of ``B`` — they do *not* introduce fresh anonymous individuals.
-  Grounding to a finite ABox happens later in :mod:`owl2dl_nesy.grounding`.
+  Grounding to a finite ABox happens later in :mod:`baobab.grounding`.
 
 The rule names below correspond directly to *The Incredible ELK*, Sec. 4,
 Table 2. Code comments cite the rule name on each application.

@@ -1,14 +1,14 @@
 """Compile a :class:`GroundTheory` into a Sentential Decision Diagram.
 
 The compiler walks the formula AST produced by
-:mod:`owl2dl_nesy.grounding.ground_horn`, allocates one PySDD literal per
+:mod:`baobab.grounding.ground_horn`, allocates one PySDD literal per
 ground atom, and conjoins the per-clause SDD nodes. The result is a
 :class:`Circuit` that exposes:
 
 * exact weighted model counting (WMC) for differentiable training;
 * marginal probability for each atom under a given weight assignment;
 * a generator over satisfying assignments (used by the RS enumerator
-  in :mod:`owl2dl_nesy.shortcuts`).
+  in :mod:`baobab.shortcuts`).
 
 WMC at training time receives a vector of probabilities indexed by
 :attr:`Circuit.atom_order`; the gradient flows back through PySDD's
@@ -16,7 +16,7 @@ log-WMC operation. We compute log-WMC in PyTorch directly (PySDD has
 its own WMC API but we want gradients), so the SDD is used purely as
 a *structure* — it tells us which conjunctions of literals are
 satisfying and which are not. The actual probability arithmetic is
-done by :mod:`owl2dl_nesy.nesy.wmc_layer`.
+done by :mod:`baobab.nesy.wmc_layer`.
 """
 
 from __future__ import annotations

@@ -1,8 +1,8 @@
-"""SDD backend for owl2dl_nesy-SROIQ.
+"""SDD backend for baobab-SROIQ.
 
-Re-uses :func:`owl2dl_nesy.grounding.circuit.compile_theory` directly — the
-grounder in :mod:`owl2dl_nesy.sroiq.grounding` produces the same
-:class:`owl2dl_nesy.grounding.ground_horn.GroundTheory` shape that the EL++
+Re-uses :func:`baobab.grounding.circuit.compile_theory` directly — the
+grounder in :mod:`baobab.sroiq.grounding` produces the same
+:class:`baobab.grounding.ground_horn.GroundTheory` shape that the EL++
 pipeline emits. This is the SDD entry point for the ALC / ALCH targets;
 the d-DNNF backend planned for the full ALCHOQ target will live alongside
 this one (``compile_d4.py``) once the calculus has been extended.

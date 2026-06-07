@@ -22,7 +22,7 @@ This module exposes:
   the module that owns most of their atoms).
 
 The compilation of a module to an SDD is handled by
-:mod:`owl2dl_nesy.grounding.circuit` — :class:`Module` exposes its clauses in
+:mod:`baobab.grounding.circuit` — :class:`Module` exposes its clauses in
 the same AST so the existing compiler can consume them.
 """
 

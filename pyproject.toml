@@ -1,7 +1,7 @@
 [project]
-name = "nesy-owl2dl"
+name = "baobab"
 version = "0.1.0"
-description = "Neuro-symbolic learning over OWL 2 DL via consequence-based compilation to differentiable circuits (SROIQ -> SDD -> WMC)."
+description = "Baobab: neuro-symbolic learning over OWL 2 DL via consequence-based compilation to differentiable circuits (SROIQ -> SDD -> WMC)."
 requires-python = ">=3.11"
 dependencies = [
   "torch",
@@ -20,7 +20,7 @@ build-backend = "setuptools.build_meta"
 py-modules = ["el_to_sdd"]
 
 [tool.setuptools.packages.find]
-include = ["owl2dl_nesy", "owl2dl_nesy.*"]
+include = ["baobab", "baobab.*"]
 
 [tool.setuptools.package-data]
-"owl2dl_nesy.sroiq" = ["*.owl"]
+"baobab.sroiq" = ["*.owl"]

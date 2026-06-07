@@ -1,4 +1,4 @@
-Prefix(:=<http://owl2dl-nesy.example/mnist#>)
+Prefix(:=<http://baobab.example/mnist#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
@@ -8,7 +8,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 # A synthetic MNIST arithmetic ontology in OWL 2 DL functional syntax,
 # over the digit classes 0..4 (a restricted-digit task in the style of
 # rsbench's AddMod-K). It is designed to exercise MOST distinctive SROIQ
-# features in a single small ABox so the owl2dl_nesy-SROIQ benchmark can drive
+# features in a single small ABox so the baobab-SROIQ benchmark can drive
 # them end-to-end through a real MNIST CNN perception front-end.
 #
 # Two image slots a, b sit in the relation succ(a, b): b shows the digit
@@ -39,7 +39,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 # in the companion file mnist_chain.ofn at |Delta|=3, exactly as the
 # kinship benchmark isolates its chain in kinship_chain.ofn.
 
-Ontology(<http://owl2dl-nesy.example/mnist>
+Ontology(<http://baobab.example/mnist>
 
 Declaration(Class(:Number))
 Declaration(Class(:Zero))

@@ -16,7 +16,7 @@ The procedure has three phases:
    occupies in its axiom — but for simplicity we emit both. This keeps the
    number of clauses linear in the input size.
 3. **Clausification.** Translate the resulting flat axioms into DL-clauses
-   in the language of :mod:`owl2dl_nesy.sroiq.dlclauses`.
+   in the language of :mod:`baobab.sroiq.dlclauses`.
 
 ALCHOQ coverage
 ---------------

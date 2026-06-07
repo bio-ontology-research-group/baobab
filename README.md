@@ -1,24 +1,24 @@
-# Neuro-Symbolic Learning over OWL 2 DL
+# Baobab: Neuro-Symbolic Learning over OWL 2 DL
 
 Code, ontologies, reference results, and a mechanised Lean 4 development for the paper
-*"Neuro-Symbolic Learning over OWL 2 DL via Consequence-Based Compilation to
+*"Baobab: Neuro-Symbolic Learning over OWL 2 DL via Consequence-Based Compilation to
 Differentiable Circuits."*
 
-A `SROIQ` (OWL 2 DL) ontology with a finite ABox is normalised into DL-clauses; the
-propositional `ALCHOQ` core is saturated under a consequence-based calculus; and the
-`SROIQ`-specific extensions (nominals, qualified number restrictions, inverse /
-transitive / symmetric / asymmetric / reflexive / irreflexive / functional roles,
-disjoint roles, role chains, local reflexivity) are materialised through a *ground-time
-hook* channel. The resulting CNF is compiled to a Sentential Decision Diagram (SDD); its
-evidence-conditioned weighted model count (WMC) is a differentiable training signal for a
-perception network under partial ABox supervision.
+**Baobab** compiles a `SROIQ` (OWL 2 DL) ontology with a finite ABox into a Sentential
+Decision Diagram (SDD): the ontology is normalised into DL-clauses; the propositional
+`ALCHOQ` core is saturated under a consequence-based calculus; and the `SROIQ`-specific
+extensions (nominals, qualified number restrictions, inverse / transitive / symmetric /
+asymmetric / reflexive / irreflexive / functional roles, disjoint roles, role chains,
+local reflexivity) are instantiated over the active domain by finite-domain grounding. The
+SDD's evidence-conditioned weighted model count (WMC) is a differentiable training signal
+for a perception network under partial ABox supervision.
 
 ## Layout
 
 ```
-owl2dl_nesy/                 Python package (compiler + differentiable-WMC training layer)
+baobab/                 Python package (compiler + differentiable-WMC training layer)
   sroiq/               SROIQ normalisation, DL-clauses, consequence-based saturation,
-                       ground-time hooks, grounding, SDD compilation, OWL loader
+                       finite-domain grounding, SDD compilation, OWL loader
                        (pizza.owl is bundled here as package data)
   nesy/                differentiable WMC layer + image/feature perception encoders
   data/                Pizzaiolo dataset loader
@@ -123,8 +123,8 @@ lake build                # toolchain pinned in lean-toolchain
 
 ## Notes
 
-* The pedagogical Pizza ontology is bundled (`owl2dl_nesy/sroiq/pizza.owl`); no external
+* The pedagogical Pizza ontology is bundled (`baobab/sroiq/pizza.owl`); no external
   reasoner is required to reproduce any experiment here.
-* The compiler stays in the hook-covered, function-free fragment on every benchmark, so
-  grounding alone is faithful and the bounded saturation is provably unnecessary; the full
-  disjunctive context calculus is a separate development.
+* The compiler stays in the grounding-covered, function-free fragment on every benchmark,
+  so grounding alone is faithful and the bounded saturation is provably unnecessary; the
+  full disjunctive context calculus is a separate development.

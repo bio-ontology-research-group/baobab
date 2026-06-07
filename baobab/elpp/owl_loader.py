@@ -1,10 +1,10 @@
 """Load an OWL ontology into NF1–NF7 axioms by shelling out to Groovy.
 
-The reference parser is :file:`owl2dl_nesy/elpp/owl/parse_owl.groovy`. It uses
+The reference parser is :file:`baobab/elpp/owl/parse_owl.groovy`. It uses
 the OWL API 5 reference implementation (pulled in via Grape on first
 run) to read an ontology and emit one normalised axiom per JSON entry.
 This module wraps that script with a small Python helper that converts
-the JSON back into the dataclasses defined in :mod:`owl2dl_nesy.elpp.axioms`.
+the JSON back into the dataclasses defined in :mod:`baobab.elpp.axioms`.
 
 Why a Groovy subprocess and not in-process JPype: keeping the Java
 runtime out of the Python import graph means that the rest of the
@@ -109,7 +109,7 @@ def load_ontology(path: str | os.PathLike) -> tuple[list[Axiom], dict]:
     -------
     axioms
         List of normalised axioms ready to feed to
-        :class:`owl2dl_nesy.elpp.completion.Completion`.
+        :class:`baobab.elpp.completion.Completion`.
     metadata
         Dict with the parsed concept names, role names and ontology
         IRI as reported by the OWL API.

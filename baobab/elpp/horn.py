@@ -1,6 +1,6 @@
 """Translate a saturated EL++ TBox into a Horn program.
 
-The output of :class:`owl2dl_nesy.elpp.completion.Completion` is a set of
+The output of :class:`baobab.elpp.completion.Completion` is a set of
 derived TBox subsumptions and concept-to-concept role edges. This
 module turns it into a propositional Horn program over a *finite domain*
 of named individuals supplied by the caller. The program is partitioned
@@ -26,11 +26,11 @@ Edges (NF3-derived role successors) become *relational definite clauses*
 of the form ``r(a, b) ← A(a)`` once a finite domain is supplied: every
 ``A``-instance gets a Skolem witness ``b ∈ domain`` for the existential
 filler. The witness is chosen by the caller (typically by enumeration
-over the domain in :mod:`owl2dl_nesy.grounding`).
+over the domain in :mod:`baobab.grounding`).
 
 This module is intentionally domain-agnostic: it operates purely on
 TBox-level conclusions and emits *clause schemata*. Grounding to actual
-propositional variables happens in :mod:`owl2dl_nesy.grounding.ground_horn`.
+propositional variables happens in :mod:`baobab.grounding.ground_horn`.
 """
 
 from __future__ import annotations
@@ -103,7 +103,7 @@ def to_horn(
     ----------
     result
         The :class:`CompletionResult` returned by
-        :class:`owl2dl_nesy.elpp.completion.Completion`.
+        :class:`baobab.elpp.completion.Completion`.
     axioms
         The *original* normalised axioms that were fed to
         ``Completion``. They are needed to recover the conjunctive
@@ -122,7 +122,7 @@ def to_horn(
         derived to be ⊑ ⊥ (and from disjointness pass-through); role
         clauses come from saturated existential edges. The program is
         *not yet grounded*; pass it to
-        :mod:`owl2dl_nesy.grounding.ground_horn` together with a finite
+        :mod:`baobab.grounding.ground_horn` together with a finite
         domain.
     """
     from .axioms import NF2  # local import to avoid a cycle at load

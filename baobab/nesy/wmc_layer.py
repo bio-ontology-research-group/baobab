@@ -1,6 +1,6 @@
 """Differentiable weighted model counting on a compiled SDD.
 
-The compiled :class:`owl2dl_nesy.grounding.circuit.Circuit` already lets us
+The compiled :class:`baobab.grounding.circuit.Circuit` already lets us
 compute WMC under fixed numerical weights via PySDD's own propagator
 (``Circuit.wmc``). For training a perception network we need WMC as a
 *differentiable function* of per-atom probabilities, so PyTorch can

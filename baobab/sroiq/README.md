@@ -1,6 +1,6 @@
-# owl2dl_nesy.sroiq
+# baobab.sroiq
 
-Extension of the EL++-targeted owl2dl_nesy to **OWL 2 DL**. First-paper scope is
+Extension of the EL++-targeted baobab to **OWL 2 DL**. First-paper scope is
 **ALCHOQ** (full Boolean connectives + role hierarchy + nominals + qualified
 number restrictions). Inverse roles + the full SR features are deferred to a
 follow-up.
@@ -17,7 +17,7 @@ resolutions of the design questions.
 | `normalisation.py` | partial | NNF + structural transformation. ALC subset covered; nominals + cardinality emit `NotImplementedError`. |
 | `cb_saturation.py` | skeleton | Init + Hyper + Elim rules; propositional ALC subset. Needs Pred/Succ/Eq/Join for the full ALCH calculus. |
 | `grounding.py` | partial | Saturated clauses → propositional CNF over a finite ABox. No equality / function-term grounding yet. |
-| `compile_sdd.py` | done | SDD backend (wraps `owl2dl_nesy.grounding.circuit.compile_theory`). |
+| `compile_sdd.py` | done | SDD backend (wraps `baobab.grounding.circuit.compile_theory`). |
 | `compile_d4.py` | not started | d-DNNF backend via D4. Required for the full ALCHOQ target. |
 | `credal_loss.py` | done | Credal-set partial-supervision loss per `SROIQ-PLAN.md` §11.4 — semantic loss + KL spread against uniform-on-K_e. |
 | `demo.py` | done | One-shot pipeline demonstration: parse → normalise → saturate → ground → SDD → marginals. |
@@ -26,7 +26,7 @@ resolutions of the design questions.
 ## Tests
 
 ```sh
-cd owl2dl_nesy
+cd baobab
 python3 -m pytest tests/sroiq/ -v
 ```
 

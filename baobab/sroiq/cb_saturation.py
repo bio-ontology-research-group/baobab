@@ -32,7 +32,7 @@ Rules implemented
   depth ``≤ _BOUND_TERM_DEPTH``. The bound is sound for ALCHOQ-style
   consequence-based saturation because the Tena-Cucala calculus
   reifies inner existentials with ``Q``-atoms rather than producing
-  nested Skolem terms — see :mod:`owl2dl_nesy.sroiq.normalisation`.
+  nested Skolem terms — see :mod:`baobab.sroiq.normalisation`.
 
 * **Elim / Subsumption.** A clause is subsumed by another iff its body is
   a superset and its head is a subset (set-based propositional subsumption).
@@ -154,7 +154,7 @@ def saturate(
     Parameters
     ----------
     tbox_clauses
-        DL-clauses produced by :func:`owl2dl_nesy.sroiq.normalisation.normalise`.
+        DL-clauses produced by :func:`baobab.sroiq.normalisation.normalise`.
     concept_names
         Optional list of concept names to use as left-hand sides when
         reading off subsumptions. Defaults to every concept name seen in

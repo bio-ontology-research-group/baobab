@@ -1,4 +1,4 @@
-Prefix(:=<http://owl2dl-nesy.example/kinship#>)
+Prefix(:=<http://baobab.example/kinship#>)
 Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
 Prefix(rdf:=<http://www.w3.org/1999/02/22-rdf-syntax-ns#>)
 Prefix(rdfs:=<http://www.w3.org/2000/01/rdf-schema#>)
@@ -7,7 +7,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 
 # A small synthetic kinship ontology in OWL 2 DL functional syntax.
 # Designed to exercise every distinctive SROIQ role-axiom kind in a
-# single ABox so the owl2dl_nesy-SROIQ benchmark can demonstrate them all
+# single ABox so the baobab-SROIQ benchmark can demonstrate them all
 # end-to-end through the same encoder.
 #
 # Features exercised:
@@ -26,7 +26,7 @@ Prefix(xsd:=<http://www.w3.org/2001/XMLSchema#>)
 #   * Qualified at-least  (Parent ≡ Person ⊓ ≥1 hasChild.Person)
 #   * Complement  (Childless ≡ Person ⊓ ¬Parent)
 
-Ontology(<http://owl2dl-nesy.example/kinship>
+Ontology(<http://baobab.example/kinship>
 
 Declaration(Class(:Person))
 Declaration(Class(:Parent))

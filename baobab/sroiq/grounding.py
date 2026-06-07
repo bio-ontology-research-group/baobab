@@ -1,6 +1,6 @@
 """Ground a saturated DL-clause set over a finite ABox domain.
 
-Output is a :class:`owl2dl_nesy.grounding.ground_horn.GroundTheory` — the same
+Output is a :class:`baobab.grounding.ground_horn.GroundTheory` — the same
 data structure the EL++ pipeline produces — so the existing SDD compiler
 and WMC layer can be reused unchanged.
 
@@ -21,7 +21,7 @@ What this module DOES NOT do yet
 
 * Auxiliary-constant introduction for nominals / ``≤n R.C``: this is
   driven by the saturation engine, not the grounder. When that
-  introduction is added in :mod:`owl2dl_nesy.sroiq.cb_saturation`, the
+  introduction is added in :mod:`baobab.sroiq.cb_saturation`, the
   grounder needs no change — the auxiliary constants appear simply
   as additional individuals in the domain.
 * Congruence clauses for the equality predicate. These will be emitted
@@ -65,7 +65,7 @@ def ground(
         CB saturation. Bodies and heads are over the variable ``x``
         (possibly together with role variables ``y``).
     abox_clauses
-        DL-clauses produced by :mod:`owl2dl_nesy.sroiq.normalisation` for
+        DL-clauses produced by :mod:`baobab.sroiq.normalisation` for
         the ABox part of the ontology. They are unit facts over named
         individuals.
     domain

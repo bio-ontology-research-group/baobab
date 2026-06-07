@@ -1,7 +1,7 @@
 """Light-weight EL++ normalisation.
 
 The four ontologies in this project are written directly in normal form
-inside :mod:`owl2dl_nesy.ontologies` and so do not need a full OWL → NF
+inside :mod:`baobab.ontologies` and so do not need a full OWL → NF
 translator. This module provides only the structural rewrites we
 actually need:
 
@@ -9,7 +9,7 @@ actually need:
   ``B ⊑ A`` (used by the digit ontology where ``Zero ≡ Digit0``);
 * a sanity-check pass that confirms every axiom passed to
   :func:`normalise` is already a member of one of the NF1–NF7 classes
-  defined in :mod:`owl2dl_nesy.elpp.axioms`.
+  defined in :mod:`baobab.elpp.axioms`.
 
 A full OWL → NF translator (introducing fresh concept names for nested
 concept expressions, as in *The Incredible ELK* §3) is out of scope for
@@ -41,7 +41,7 @@ def normalise(axioms: Iterable[Axiom]) -> list[Axiom]:
         if cls not in {"NF1", "NF2", "NF3", "NF4", "NF5", "NF6", "NF7"}:
             raise TypeError(
                 f"axiom of type {cls} is not in EL++ normal form; "
-                "use owl2dl_nesy.elpp.normal_form.equivalence() or pre-normalise"
+                "use baobab.elpp.normal_form.equivalence() or pre-normalise"
             )
         out.append(ax)
     return out

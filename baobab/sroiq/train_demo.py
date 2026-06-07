@@ -1,4 +1,4 @@
-"""Runnable training demonstration for owl2dl_nesy-SROIQ.
+"""Runnable training demonstration for baobab-SROIQ.
 
 Runs a small partial-supervision learning experiment:
 
@@ -15,7 +15,7 @@ Runs a small partial-supervision learning experiment:
 * **Perception.** A 1-layer linear model mapping `x` to logits
   over the four ground atoms. Sigmoid → per-atom probabilities.
 
-* **Loss.** The credal-set loss from :mod:`owl2dl_nesy.sroiq.credal_loss`
+* **Loss.** The credal-set loss from :mod:`baobab.sroiq.credal_loss`
   — semantic-loss + credal-spread KL against uniform-on-K_e.
 
 * **Diagnostics.** Print the loss components every 25 steps, plus
@@ -24,7 +24,7 @@ Runs a small partial-supervision learning experiment:
   the perception learns to spread mass across the K_e members it
   hasn't seen pinned down.
 
-Run as ``python -m owl2dl_nesy.sroiq.train_demo``.
+Run as ``python -m baobab.sroiq.train_demo``.
 
 Caveat: with a single feature distinguishing two regimes and a
 1-layer linear model, the perception has all the capacity it needs;
