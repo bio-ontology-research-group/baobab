@@ -1,0 +1,32 @@
+{
+  "seed": 4,
+  "bayes_nll": 4.1588830833596715,
+  "n_rs": 4,
+  "epochs": 20,
+  "digit_sdd": 8147,
+  "gender_sdd": 3137,
+  "independent": {
+    "digit_acc": 0.995,
+    "gender_nll": 6.9314718055993785,
+    "mode_tv": 0.99609375,
+    "gender_ece": 0.0
+  },
+  "deepproblog": {
+    "digit_acc": 0.995625,
+    "gender_nll": 6.361491306708265,
+    "mode_tv": 0.9930928415288934,
+    "gender_ece": 0.0
+  },
+  "justwmc": {
+    "digit_acc": 0.995625,
+    "gender_nll": 6.311082326909558,
+    "mode_tv": 0.9954000067957713,
+    "gender_ece": 0.09519093659933754
+  },
+  "anchored": {
+    "digit_acc": 0.995625,
+    "gender_nll": 4.166224764360462,
+    "mode_tv": 0.01818353411558745,
+    "gender_ece": 2.056670689309925e-08
+  }
+}
