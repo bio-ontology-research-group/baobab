@@ -1,5 +1,5 @@
 name = "elk-sdd"
-defaultTargets = ["ELKSDD"]
+defaultTargets = ["ELKSDD", "GroundingRefinements"]
 
 [[require]]
 name = "mathlib"
@@ -8,3 +8,6 @@ rev = "v4.30.0-rc2"
 
 [[lean_lib]]
 name = "ELKSDD"
+
+[[lean_lib]]
+name = "GroundingRefinements"
