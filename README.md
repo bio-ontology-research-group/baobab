@@ -69,19 +69,17 @@ done
 #   grounded  Independent: digit 0.16  WMC: digit 0.99 viol 0.02 ECE 0.00
 #   under-det Independent: digit 0.20  WMC: digit 0.19 viol 0.82 ECE 0.14 (#RS=5)
 
-# Pizzaiolo-SROIQ — synthetically rendered pizza images through a frozen ResNet-18 + linear head;
-# concept-axis SROIQ (complement, genuine disjunction); the larger real ontology (26 classes).
-for s in 0 1 2 3 4; do
-  python experiments/run_pizzaiolo_sroiq.py --seed $s --encoder resnet \
-    --out experiments/results/pizzaiolo_sroiq_seed$s.json
+# Pizza-fragment — real ResNet on Pizzaiolo images through a genuine ROLE-BASED
+# SROIQ fragment (hasTopping + Veg/NonVeg/Spicy defined by exists/forall/complement).
+# The full shipped Pizzaiolo OWL ontology (hasTopping, 90 existentials) does NOT
+# compile to an SDD; this 2-topping fragment compiles via the grounder's domain/range
+# role pruning + equality gating + closed-qualified-existential biconditional.
+for s in 0 1 2 3; do
+  python experiments/run_pizza_frag.py --seed $s --epochs 5 \
+    --out experiments/results/pf_seed$s.json
 done
-#   Independent: topping 0.45  property 0.46  latent 0.45  violation 1.00
-#   WMC        : topping 1.00  property 1.00  latent 1.00  violation 0.00
-
-# Pizza scaling — SDD size + compile time vs |Delta| (concept-axis individuals
-# are independent; monolithic compile blows up, per-individual compile is linear).
-python experiments/run_pizza_scaling.py --sizes 1 2 3
-#   |D|=1 sdd~0.9k 0.1s ; |D|=2 sdd~5.5k 1s ; |D|=3 sdd~41k 88s
+#   Independent: topping 0.95  property 0.42 (chance)  violation 0.97
+#   WMC        : topping 0.92  property 0.90           violation 0.07
 ```
 
 ### Reasoning-shortcut calibration benchmark
@@ -99,8 +97,7 @@ python experiments/run_pizza_sroiq.py
 ```
 
 Auxiliary drivers: `run_chain_sroiq.py` (isolated role-chain compile at three
-individuals), `gen_pizzaiolo_ontology.py` (regenerates `pizzaiolo_sroiq.ofn` from the
-dataset profiles), and `run_sroiq_t1_atmost.py` (a qualified at-most cardinality study not
+individuals) and `run_sroiq_t1_atmost.py` (a qualified at-most cardinality study not
 used in the paper).
 
 The BEARS-mean and learned-mixture JustWMC numbers depend on the diversity term breaking

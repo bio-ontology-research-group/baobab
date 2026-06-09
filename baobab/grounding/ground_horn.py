@@ -2,8 +2,8 @@
 
 Input
 -----
-A :class:`baobab.elpp.horn.HornProgram` produced by the ELK saturation +
-Horn translator, plus a :class:`baobab.grounding.domain.Domain` of named
+A :class:`moose.elpp.horn.HornProgram` produced by the ELK saturation +
+Horn translator, plus a :class:`moose.grounding.domain.Domain` of named
 individuals.
 
 Output
@@ -12,11 +12,11 @@ A :class:`GroundTheory` containing:
 
 * an ordered list of propositional atom names (concept and role
   groundings);
-* a list of :mod:`baobab.grounding.formula` formulas, one per ground
+* a list of :mod:`moose.grounding.formula` formulas, one per ground
   clause schema.
 
 The conjunction of all formulas is exactly the propositional theory
-that the SDD compiler in :mod:`baobab.grounding.circuit` will compile.
+that the SDD compiler in :mod:`moose.grounding.circuit` will compile.
 
 Encoding choices
 ----------------
@@ -37,7 +37,7 @@ Encoding choices
   ontology (e.g. the ``succ2`` chain in MNIST relational, where the
   10-cycle has no faithful representation in a 2-element carrier).
   Their semantic content is captured *exactly once*, at the TBox level,
-  by :class:`baobab.elpp.completion.Completion`, which uses NF3 to
+  by :class:`moose.elpp.completion.Completion`, which uses NF3 to
   derive new concept-edges and feed them back into NF4 / R⊥ rules. At
   the propositional level we keep only the NF4 *closure* direction
   ``∃R.B ⊑ C``, which is the rule that propagates evidence from a
@@ -94,6 +94,15 @@ class GroundTheory:
     """Map ``(a, b) → atom name`` for the equality predicate. Populated
     only when the SROIQ grounder enables equality reasoning."""
 
+    role_typing: dict[str, tuple[frozenset[str], frozenset[str]]] = field(default_factory=dict)
+    """Optional per-role ``(allowed sources, allowed targets)`` derived from
+    the role's declared domain/range. When a role is present here, the
+    grounder allocates ``R(a,b)`` only for ``a`` in the sources and ``b`` in
+    the targets, and treats every other ``R(a,b)`` as the false constant
+    (it is provably false -- ``a`` or ``b`` violates the declared domain/range
+    -- so the model set is unchanged). Roles absent here are grounded over the
+    full domain square, the historic behaviour."""
+
     # ------------------------------------------------------------------
 
     def add_atom(self, name: str) -> None:
@@ -114,7 +123,7 @@ def ground(
     ----------
     program
         The schematic Horn program from
-        :func:`baobab.elpp.horn.to_horn`.
+        :func:`moose.elpp.horn.to_horn`.
     domain
         The set of named individuals to ground over.
     axioms

@@ -1,6 +1,6 @@
 """Ground a saturated DL-clause set over a finite ABox domain.
 
-Output is a :class:`baobab.grounding.ground_horn.GroundTheory` — the same
+Output is a :class:`moose.grounding.ground_horn.GroundTheory` — the same
 data structure the EL++ pipeline produces — so the existing SDD compiler
 and WMC layer can be reused unchanged.
 
@@ -21,7 +21,7 @@ What this module DOES NOT do yet
 
 * Auxiliary-constant introduction for nominals / ``≤n R.C``: this is
   driven by the saturation engine, not the grounder. When that
-  introduction is added in :mod:`baobab.sroiq.cb_saturation`, the
+  introduction is added in :mod:`moose.sroiq.cb_saturation`, the
   grounder needs no change — the auxiliary constants appear simply
   as additional individuals in the domain.
 * Congruence clauses for the equality predicate. These will be emitted
@@ -55,6 +55,9 @@ def ground(
     abox_clauses: Iterable[dlc.DLClause],
     domain: Domain,
     hooks: GroundHooks | None = None,
+    role_typing: "dict[str, tuple[frozenset[str], frozenset[str]]] | None" = None,
+    with_equality: bool = True,
+    closed_qexists: "list[tuple[str, str, str]] | None" = None,
 ) -> GroundTheory:
     """Ground a saturated DL-clause set over ``domain``.
 
@@ -65,7 +68,7 @@ def ground(
         CB saturation. Bodies and heads are over the variable ``x``
         (possibly together with role variables ``y``).
     abox_clauses
-        DL-clauses produced by :mod:`baobab.sroiq.normalisation` for
+        DL-clauses produced by :mod:`moose.sroiq.normalisation` for
         the ABox part of the ontology. They are unit facts over named
         individuals.
     domain
@@ -82,6 +85,8 @@ def ground(
         hooks = GroundHooks()
 
     theory = GroundTheory(domain=domain)
+    if role_typing:
+        theory.role_typing = {r: (frozenset(s), frozenset(t)) for r, (s, t) in role_typing.items()}
 
     # ----- 1. Allocate concept and role atoms ---------------------------
     concept_names: set[str] = set()
@@ -96,6 +101,9 @@ def ground(
     # clause (e.g. nominal pinning concepts, cardinality filler concepts,
     # inverse-of-R names). Register them so the SDD has the atoms.
     concept_names.update(hooks.nominal_to_individual.keys())
+    for q, r, f in (closed_qexists or ()):   # closed qualified existentials
+        concept_names.update({q, f})
+        role_names.add(r)
     for q, _, r, f in hooks.at_least:
         concept_names.update({q, f})
         role_names.add(r)
@@ -125,16 +133,27 @@ def ground(
             theory.concept_atoms[(c, a)] = name
 
     for r in sorted(role_names):
+        rt = theory.role_typing.get(r)
         for a in domain:
+            if rt is not None and a not in rt[0]:
+                continue   # a violates the declared domain of r: R(a,·) is false
             for b in domain:
+                if rt is not None and b not in rt[1]:
+                    continue   # b violates the declared range of r: R(·,b) is false
                 name = role_atom(r, a, b)
                 theory.add_atom(name)
                 theory.role_atoms[(r, a, b)] = name
 
     # ----- 1b. Allocate equality atoms + emit congruence theory ---------
-    _allocate_equality(domain, theory)
-    _ground_equality_axioms(domain, theory, concept_names, role_names)
-    _ground_una_default(abox_list, domain, theory)
+    # The equality predicate (and its cubic congruence theory) is only needed
+    # for nominals, qualified number restrictions, and functional roles. When
+    # the ontology uses none of these, equality atoms are free and irrelevant,
+    # so callers can skip them (with_equality=False) -- essential to keep |Δ|
+    # large on equality-free ontologies, where the |Δ|^3 congruence dominates.
+    if with_equality:
+        _allocate_equality(domain, theory)
+        _ground_equality_axioms(domain, theory, concept_names, role_names)
+        _ground_una_default(abox_list, domain, theory)
 
     # ----- 2. Ground TBox context clauses -------------------------------
     # Iterate over every variable→individual assignment so clauses with
@@ -193,8 +212,31 @@ def ground(
     _ground_disjoint_role_pairs(hooks, domain, theory)
     _ground_has_self(hooks, domain, theory)
     _ground_universal_roles(hooks, domain, theory)
+    if closed_qexists:
+        _ground_closed_qexists(closed_qexists, domain, theory)
 
     return theory
+
+
+def _ground_closed_qexists(
+    triples: "list[tuple[str, str, str]]", domain: Domain, theory: GroundTheory
+) -> None:
+    """Materialise the *exact* propositional biconditional
+    ``X(a) ⟺ ∃ R.C`` over the named individual fillers, for each
+    ``(X, R, C)``.  Sound and complete precisely when ``R``'s fillers are
+    closed to the named domain (e.g. under ``role_typing``); the caller
+    asserts that closure.  Unlike the Skolemised existential, this gives
+    the *backward* and *closure* directions (``X → ∃`` and ``¬∃ → ¬X``),
+    so a property is recovered from the absence of a filler, not only its
+    presence.  ``_ra`` already returns the false constant for fillers
+    pruned by ``role_typing``, so they drop out of the disjunction."""
+    for q, role, filler in triples:
+        for a in domain:
+            rhs = disj([conj((_ra(theory, role, a, b), _ca(theory, filler, b)))
+                        for b in domain])
+            qa = _ca(theory, q, a)
+            theory.clauses.append(Or((Not(qa), rhs)))   # X(a) → ∃ R.C
+            theory.clauses.append(Or((Not(rhs), qa)))   # ∃ R.C → X(a)
 
 
 def _allocate_equality(domain: Domain, theory: GroundTheory) -> None:
@@ -384,6 +426,9 @@ def _ca(theory: GroundTheory, concept: str, ind: str) -> Formula:
 
 
 def _ra(theory: GroundTheory, role: str, src: str, dst: str) -> Formula:
+    rt = theory.role_typing.get(role)
+    if rt is not None and (src not in rt[0] or dst not in rt[1]):
+        return Or(())   # provably false: violates the role's declared domain/range
     return Atom(role_atom(role, src, dst))
 
 
@@ -597,6 +642,9 @@ def _ground_atom(
         ui = to_ind(u)
         if si is None or ui is None:
             return None
+        rt = theory.role_typing.get(a.role)
+        if rt is not None and (si not in rt[0] or ui not in rt[1]):
+            return Or(())   # provably false: violates the role's declared domain/range
         return Atom(role_atom(a.role, si, ui))
 
     if isinstance(a, dlc.EqAtom):

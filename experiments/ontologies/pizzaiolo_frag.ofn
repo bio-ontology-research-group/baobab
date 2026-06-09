@@ -1,0 +1,38 @@
+Prefix(:=<http://baobab.example/pizza#>)
+Prefix(owl:=<http://www.w3.org/2002/07/owl#>)
+
+# Minimal role-based SROIQ fragment of the shipped Pizzaiolo ontology (2 toppings).
+# The property definitions NonVegetarian = exist hasTopping.Meat and Spicy = exist
+# hasTopping.Spicy are supplied as CLOSED qualified existentials (the toppings are
+# named and hasTopping is domain/range-closed), so the grounder materialises the exact
+# biconditional and the latent classes are recoverable in both directions.
+Ontology(<http://baobab.example/pizza>
+Declaration(ObjectProperty(:hasTopping))
+Declaration(Class(:Pizza))
+Declaration(Class(:PizzaTopping))
+Declaration(Class(:MeatTopping))
+Declaration(Class(:VegetableTopping))
+Declaration(Class(:SpicyTopping))
+Declaration(Class(:VegetarianPizza))
+Declaration(Class(:NonVegetarianPizza))
+Declaration(Class(:SpicyPizza))
+Declaration(Class(:NonSpicyPizza))
+Declaration(Class(:HamTopping))
+Declaration(Class(:JalapenoPepperTopping))
+SubClassOf(:MeatTopping :PizzaTopping)
+SubClassOf(:VegetableTopping :PizzaTopping)
+SubClassOf(:SpicyTopping :PizzaTopping)
+SubClassOf(:HamTopping :MeatTopping)
+SubClassOf(:JalapenoPepperTopping :VegetableTopping)
+SubClassOf(:JalapenoPepperTopping :SpicyTopping)
+DisjointClasses(:Pizza :PizzaTopping)
+DisjointClasses(:MeatTopping :VegetableTopping)
+DisjointClasses(:MeatTopping :SpicyTopping)
+SubClassOf(:Pizza ObjectUnionOf(:VegetarianPizza :NonVegetarianPizza))
+DisjointClasses(:VegetarianPizza :NonVegetarianPizza)
+SubClassOf(:Pizza ObjectUnionOf(:SpicyPizza :NonSpicyPizza))
+DisjointClasses(:SpicyPizza :NonSpicyPizza)
+Declaration(NamedIndividual(:a)) ClassAssertion(:Pizza :a)
+Declaration(NamedIndividual(:tHam)) ClassAssertion(:HamTopping :tHam)
+Declaration(NamedIndividual(:tJalapenoPepper)) ClassAssertion(:JalapenoPepperTopping :tJalapenoPepper)
+)
