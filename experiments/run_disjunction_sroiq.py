@@ -1,9 +1,9 @@
 """Disjunction-SROIQ benchmark — RS-genuine test of mixture-of-UCI.
 
 Goal.  A SROIQ task where the *deployable* (marginal) prediction
-of JustWMC measurably outperforms single-WMC.  The kinship
-benchmark of `run_kinship_sroiq.py` is over-determining --- single
-WMC and JustWMC-mix coincide on the per-feature axes there.  This
+of JustWMC measurably outperforms single-WMC.  An over-determining
+benchmark makes single WMC and JustWMC-mix coincide on the
+per-feature axes.  This
 benchmark is designed so that the latent concept atoms admit *two*
 Theta-consistent completions of equal a-priori plausibility, with
 correlations between atoms within each mode that a factorised
@@ -210,8 +210,8 @@ class Encoder(nn.Module):
 
 
 class MixtureEncoder(nn.Module):
-    """K-head mixture-of-UCI encoder; identical structure to the
-    one used in `run_kinship_sroiq.py`."""
+    """K-head mixture-of-UCI encoder (shared body, K atom heads, softmax
+    selector)."""
 
     def __init__(self, in_dim: int, n_atoms: int, K: int, hidden: int = 32):
         super().__init__()

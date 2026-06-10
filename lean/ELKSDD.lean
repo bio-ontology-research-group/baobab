@@ -1,7 +1,7 @@
 /-
   Root module for ELKSDD.
 
-  The Lean 4 mechanisation of the MOOSE neuro-symbolic reasoner ---
+  The Lean 4 mechanisation of the Baobab neuro-symbolic reasoner ---
   from EL through full SROIQ (OWL 2 DL), with Sentential Decision
   Diagrams, weighted model counting, the DISPONTE distribution
   semantics, and a verified treatment of reasoning shortcuts under

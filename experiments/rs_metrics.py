@@ -26,7 +26,7 @@ that our independence-vs-joint claims are measured the way reviewers expect:
     over the Theta-consistent modes.
 
 All functions are pure (no global state) and take plain Python / torch inputs so
-they can be reused across run_disjunction / run_kinship / run_pizza / run_chain.
+they can be reused across the experiment drivers.
 """
 
 from __future__ import annotations

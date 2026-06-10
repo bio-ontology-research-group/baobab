@@ -31,9 +31,11 @@ lean/                  Lean 4 development (ELKSDD/), foundation-only audited pro
 
 ## Install
 
+Requires Python >= 3.11.
+
 ```sh
 python -m venv .venv && . .venv/bin/activate
-pip install -e .          # torch, torchvision, pysdd, py-horned-owl, numpy
+pip install -e .          # torch, torchvision, pysdd, py-horned-owl, numpy, pillow
 export PYTHONPATH=$PWD
 ```
 
@@ -82,23 +84,39 @@ done
 #   WMC        : topping 0.92  property 0.90           violation 0.07
 ```
 
-### Reasoning-shortcut calibration benchmark
+### MNIST-Disjunction — reasoning-shortcut calibration (paper Table 3)
 
 ```sh
-# Disjunction-SROIQ — RS-genuine: latents admit four equiprobable consistent modes.
-python experiments/run_disjunction_multiseed.py
-#   latent NLL (Bayes-optimal 4.16): Independent 6.94 ; Semantic Loss / DeepProbLog 17.2
-#   learned mixture (JustWMC) 13.4 +/- 9.3 (unstable) ; BEARS 7.6
-#   justification-anchored JustWMC 4.17 (stable, Bayes-optimal)
+# RS-genuine on real images: three individuals, real MNIST digits recovered through
+# a 114-atom digit circuit, plus an image-free gender attribute whose latents admit
+# four equiprobable Theta-consistent modes (#RS=4) under a 69-atom gender circuit.
+for s in 0 1 2 3 4; do
+  python experiments/run_mnist_disjunction.py --seed $s --epochs 20 \
+    --out experiments/results/mdj_seed$s.json
+done
+#   digit accuracy 0.99 on every method; gender latent NLL (Bayes-optimal 4.16):
+#   Independent 6.93 ; single-WMC (SL / conditioned DPL) 6.36 ; learned-mixture
+#   JustWMC 7.02 +/- 0.46 (mode-collapsed, TV 0.99)
+#   justification-anchored JustWMC 4.17, mode-coverage TV 0.02 (Bayes-optimal, no
+#   seed variance)
 
 # Synthetic single-individual Pizza control (appendix).
 python experiments/run_pizza_sroiq.py
 #   Independent pizza 0.45 latent 0.43 (viol 1.0) ; WMC pizza 0.75 latent 0.59 (viol 0.0)
 ```
 
+### DeepProbLog size comparison (paper Table 8)
+
+```sh
+# Per-axiom encoding analysis on the MNIST-SROIQ ontology: 12 of 52 axioms (23%)
+# leave ProbLog's Horn fragment. Prints the markdown and LaTeX tables.
+python -m baobab.nesy.sroiq_deepproblog_iface
+```
+
 Auxiliary drivers: `run_chain_sroiq.py` (isolated role-chain compile at three
-individuals) and `run_sroiq_t1_atmost.py` (a qualified at-most cardinality study not
-used in the paper).
+individuals), `run_disjunction_multiseed.py` (the synthetic feature-vector precursor
+of MNIST-Disjunction), and `run_sroiq_t1_atmost.py` (a qualified at-most cardinality
+study not used in the paper).
 
 The BEARS-mean and learned-mixture JustWMC numbers depend on the diversity term breaking
 encoder symmetry and are seed-dependent (the disjunction learned mixture especially so);

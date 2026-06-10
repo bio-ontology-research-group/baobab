@@ -37,8 +37,7 @@ Two methods per regime:
 
 Usage::
 
-    PYTHONPATH=sroiq-nesy:baobab baobab/.venv/bin/python \
-        sroiq-nesy/experiments/run_mnist_sroiq.py --seed 0 --epochs 8
+    python experiments/run_mnist_sroiq.py --seed 0 --epochs 12
 """
 
 from __future__ import annotations

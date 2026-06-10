@@ -9,7 +9,7 @@
 // (pulled via @Grab) and emits a JSON document containing one
 // normalised axiom per entry. The axiom shapes follow the NF1–NF7
 // classification of Kazakov, Krötzsch & Simančík (JAR 2014, §3),
-// matching moose.elpp.axioms in the Python package.
+// matching baobab.elpp.axioms in the Python package.
 //
 // Supported OWL constructs:
 //   * Declaration  (Class, ObjectProperty, NamedIndividual)

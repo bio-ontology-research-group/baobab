@@ -1,6 +1,7 @@
 [project]
 name = "baobab"
 version = "0.1.0"
+license = {text = "Apache-2.0"}
 description = "Baobab: neuro-symbolic learning over OWL 2 DL via consequence-based compilation to differentiable circuits (SROIQ -> SDD -> WMC)."
 requires-python = ">=3.11"
 dependencies = [

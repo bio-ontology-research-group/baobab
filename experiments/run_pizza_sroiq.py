@@ -350,9 +350,8 @@ def train_one(
                 # per-example evidence-conditioned variant here because
                 # the Pizza SDD (∼80k nodes) makes the per-example
                 # ``wmc_with_evidence`` loop too slow for a 128-example
-                # / 10-epoch run on a laptop. The kinship benchmark
-                # uses evidence-conditioned WMC (smaller SDD, fits
-                # comfortably).
+                # / 10-epoch run; the smaller-SDD drivers use
+                # evidence-conditioned WMC directly.
                 probs = torch.sigmoid(logits)
                 loss = loss + sl_weight * bundle.wmc.semantic_loss(probs).mean()
             opt.zero_grad()

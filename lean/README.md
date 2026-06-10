@@ -1,6 +1,6 @@
 # elk-sdd
 
-Lean 4 mechanisation of the **MOOSE** neuro-symbolic reasoner ---
+Lean 4 mechanisation of the **Baobab** neuro-symbolic reasoner ---
 from EL through full **SROIQ** (OWL 2 DL), with Sentential Decision
 Diagrams, weighted model counting, the DISPONTE distribution
 semantics, and a verified treatment of reasoning shortcuts under the
@@ -40,7 +40,7 @@ to the three Lean foundation axioms above.
 | `ELKSDD.SatComplexity`, `ELKSDD.SatFactorGeneral` | Polynomial complexity of EL+ saturation; general factorisation lemmas. |
 | `ELKSDD.Stratified` | Stratified semantics. |
 | `ELKSDD.Compilation`, `ELKSDD.CompilationWMC`, `ELKSDD.Complexity` | Shannon-expansion compile from saturated EL+ to SDD, with WMC correspondence and size bound. |
-| `ELKSDD.MOOSE`   | Single-statement citation theorems: `moose_inference_correct` (sound SDD encoding + DISPONTE WMC marginal + bounded size), `sat_decision_polynomial`, `moose_pipeline_complete`. |
+| `ELKSDD.MOOSE`   | Single-statement citation theorems for the EL pipeline: `moose_inference_correct` (sound SDD encoding + DISPONTE WMC marginal + bounded size), `sat_decision_polynomial`, `moose_pipeline_complete` (module and theorem names are historical identifiers). |
 
 ### ALC (Boolean closure)
 
@@ -76,14 +76,14 @@ to the three Lean foundation axioms above.
 
 | Module | Content |
 |---|---|
-| `ELKSDD.RSIA`    | Formalises [van Krieken et al. (NeSy 2025)](https://arxiv.org/abs/2507.11357) for the SROIQ-WMC setting of MOOSE.  Both the **necessary** condition (Theorem 11) and the **positive complement** are mechanised. |
+| `ELKSDD.RSIA`    | Formalises [van Krieken et al. (NeSy 2025)](https://arxiv.org/abs/2507.11357) for the SROIQ-WMC setting of Baobab.  Both the **necessary** condition (Theorem 11) and the **positive complement** are mechanised. |
 
 Headline theorems of `RSIA.lean`:
 
 * `UCI_pos_iff_inCover` — the support of a factorised (UCI) distribution is exactly the cover of its deterministic part.
 * `pMixZip_pos_iff_mem` — the support of a strictly-mixed RS mixture is exactly the confusion set `{α(c*) | α ∈ A}`.
 * `weak_RS_aware_implicant` — **van Krieken et al. (2025), Theorem 11** for SROIQ: if a UCI distribution `UCI μ` weakly represents an RS mixture, the deterministic part of `μ` is an *implicant* of the constraint.
-* `sroiq_RSIA_necessary` — instantiation to MOOSE's SROIQ saturation predicate `SatC R (selectedAxiomsS O ·) C D`.
+* `sroiq_RSIA_necessary` — instantiation to Baobab's SROIQ saturation predicate `SatC R (selectedAxiomsS O ·) C D`.
 * `UCI_delta_eq_indicator`, `RS_mixture_in_mixOfUCI` — the **positive complement**: every RS mixture is representable in the *mixture-of-UCI* family via deterministic-marginal cells.
 * `sroiq_RSIA_sufficient` — SROIQ instantiation of the positive complement.
 
@@ -256,7 +256,7 @@ ground-time.
 The `SROIQCompilationWMC` module ports the EL-style DISPONTE
 correspondence (`wmc_compileSat_eq_disponteWMC`) to the SROIQ
 saturation predicate, producing the headline theorem
-`wmc_compileSatC_eq_disponteWMCSatC` that links MOOSE's compiled
+`wmc_compileSatC_eq_disponteWMCSatC` that links Baobab's compiled
 SDD to its declarative DISPONTE marginal.
 
 ### Reasoning shortcuts under the independence assumption
@@ -268,5 +268,5 @@ setting.
 ## Provenance
 
 This Lean development accompanies the OWL 2 DL reasoner work; the Python
-implementation (the runnable reasoner and WMC training loop) is in the `moose/`
+implementation (the runnable reasoner and WMC training loop) is in the `baobab/`
 package in this repository and is the reference for runtime behaviour.

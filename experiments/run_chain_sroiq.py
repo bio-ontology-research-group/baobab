@@ -6,9 +6,9 @@ purely via the property-chain axiom
 
     hasParent ∘ hasParent ⊑ hasGrandparent ?
 
-The kinship ontology in :mod:`experiments.run_kinship_sroiq` would test
-the same chain at ``|D| = 3``, but the |D|=3 SDD compile of the full
-kinship ontology does not terminate in five minutes on a laptop CPU
+The full kinship ontology (`experiments/ontologies/kinship.ofn`) would
+test the same chain at ``|D| = 3``, but its |D|=3 SDD compile does not
+terminate in five minutes on a laptop CPU
 (transitivity + chain + domain/range axioms together blow up
 PySDD).  This driver keeps just the chain axiom + the domain/range
 hooks, giving a 7,800-node SDD that compiles in 0.2\\,s.
