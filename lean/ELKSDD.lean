@@ -17,7 +17,7 @@
       `SCCWorld`, `SCCWMCUniform`, `SCCNomLHS`,
       `SatFactorGeneral`, `SatComplexity`, `Stratified`); compile
       (`Compilation`, `CompilationWMC`, `Complexity`); citation
-      theorems (`MOOSE`).
+      theorems (`BAOBAB`).
     * ALC: `ALC`, `Completeness`, `CompletenessExamples`,
       `ALCComplexity`.
     * ALCHOQ (nominals + qualified cardinality): `ALCHOQ`
@@ -63,7 +63,7 @@ import ELKSDD.Stratified
 import ELKSDD.Saturation
 import ELKSDD.SCC
 import ELKSDD.SDD
-import ELKSDD.MOOSE
+import ELKSDD.BAOBAB
 import ELKSDD.SatFactorGeneral
 import ELKSDD.SCCWorld
 import ELKSDD.DISPONTERat

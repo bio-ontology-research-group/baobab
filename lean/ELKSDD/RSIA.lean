@@ -2,7 +2,7 @@
   ELKSDD/RSIA.lean
   ----------------
   *Reasoning shortcuts under the independence assumption (RS-IA)*,
-  formalised in Lean 4 for the SROIQ-WMC setting of MOOSE.
+  formalised in Lean 4 for the SROIQ-WMC setting of BAOBAB.
 
   Source. van Krieken, Minervini, Ponti, Vergari,
   "Neurosymbolic Reasoning Shortcuts under the Independence
@@ -17,7 +17,7 @@
       an *implicant* of the constraint, and the cover of that
       implicant equals the confusion set `{α(c*) | α ∈ A}`.
 
-    * `sroiq_RSIA_necessary` — instantiation to MOOSE's SROIQ
+    * `sroiq_RSIA_necessary` — instantiation to BAOBAB's SROIQ
       DISPONTE-style WMC: the same conclusion for the SROIQ
       saturation predicate.
 
@@ -459,7 +459,7 @@ def sroiqConstraint (O : ELKSDD.ALCHOQ.Ontology)
   fun M => ELKSDD.SROIQ.SatC R (selectedAxiomsS O M) C D
 
 /-- **SROIQ RS-IA necessary condition.**  Instantiation of Theorem
-    11 to the SROIQ-WMC setting of MOOSE.  If a UCI marginal `μ`
+    11 to the SROIQ-WMC setting of BAOBAB.  If a UCI marginal `μ`
     represents a strictly-mixed RS mixture over remappings that
     preserve `SROIQ.SatC R (selectedAxiomsS O ·) C D`, then every
     world in the cover of the deterministic part of `μ` agrees

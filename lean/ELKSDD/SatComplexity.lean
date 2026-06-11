@@ -460,7 +460,7 @@ theorem sat_named_atom_in_bound (O : Ontology) {C D : Concept}
     Sat-derivable pair `(C, D)` with both endpoints in `Sub(O)`.
 
     This is the polynomial-closure analog for the new inductive Sat
-    of `Moose.Prior.elk_closure_size_bound` (which holds for the
+    of `Baobab.Prior.elk_closure_size_bound` (which holds for the
     older list-based formalisation).
 
     Here we restrict to the *named-atom* case: pairs of named

@@ -4,7 +4,7 @@
   *Shannon-recursive WMC + DISPONTE-style correspondence* for the
   SROIQ consequence-based saturation predicate `SROIQ.SatC R O C D`.
 
-  Background.  `moose.sroiq.cb_saturation` saturates an SROIQ
+  Background.  `baobab.sroiq.cb_saturation` saturates an SROIQ
   ontology (TBox `O : ALCHOQ.Ontology`, RBox `R : SROIQ.RBox`) into
   a set of consequences whose Boolean closure is compiled to an SDD
   by the Python pipeline.  This module mirrors the EL++ WMC

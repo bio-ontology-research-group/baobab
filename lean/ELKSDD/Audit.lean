@@ -27,7 +27,7 @@ import ELKSDD.Compilation
 import ELKSDD.Stratified
 import ELKSDD.SCC
 import ELKSDD.SDD
-import ELKSDD.MOOSE
+import ELKSDD.BAOBAB
 import ELKSDD.SatFactorGeneral
 import ELKSDD.SCCWorld
 import ELKSDD.DISPONTERat
@@ -445,18 +445,18 @@ namespace ELKSDD
 #print axioms ELpp.exists_disponte_correspondence
 
 -- ============================================================
--- MOOSE — bow-tied paper-citation theorems for the inference
+-- BAOBAB — bow-tied paper-citation theorems for the inference
 --         pipeline: end-to-end correctness, polynomial-time Sat
 --         decision, and a combined factorisation of the entire
---         MOOSE algorithm.
+--         BAOBAB algorithm.
 -- ============================================================
-#print axioms ELpp.moose_inference_correct
+#print axioms ELpp.baobab_inference_correct
 #print axioms ELpp.sat_decision_polynomial
-#print axioms ELpp.moose_pipeline_complete
+#print axioms ELpp.baobab_pipeline_complete
 -- (3): SCC compositional theorems at the Sat level.
 #print axioms ELpp.scc_sat_factor
 #print axioms ELpp.scc_sat_factor_symm
-#print axioms ELpp.moose_scc_summary
+#print axioms ELpp.baobab_scc_summary
 -- (B): multi-component (k-SCC) factorization.
 #print axioms ELpp.joint_consistent_pair
 #print axioms ELpp.scc_sat_factor_k

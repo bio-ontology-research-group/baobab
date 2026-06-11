@@ -5,7 +5,7 @@
   fragment (`ELKSDD.EL`) with full Boolean negation, disjunction, and
   universal restrictions.
 
-  This file is the entry point for the ALCHOQ direction of the moose
+  This file is the entry point for the ALCHOQ direction of the baobab
   project — see the project-level `SROIQ-PLAN.md` for the broader
   strategy. The first cut here gives the *syntax* and *semantics* (a
   Tarskian set-extension interpretation), plus the basic well-formed-

@@ -40,7 +40,7 @@ to the three Lean foundation axioms above.
 | `ELKSDD.SatComplexity`, `ELKSDD.SatFactorGeneral` | Polynomial complexity of EL+ saturation; general factorisation lemmas. |
 | `ELKSDD.Stratified` | Stratified semantics. |
 | `ELKSDD.Compilation`, `ELKSDD.CompilationWMC`, `ELKSDD.Complexity` | Shannon-expansion compile from saturated EL+ to SDD, with WMC correspondence and size bound. |
-| `ELKSDD.MOOSE`   | Single-statement citation theorems for the EL pipeline: `moose_inference_correct` (sound SDD encoding + DISPONTE WMC marginal + bounded size), `sat_decision_polynomial`, `moose_pipeline_complete` (module and theorem names are historical identifiers). |
+| `ELKSDD.BAOBAB`   | Single-statement citation theorems for the EL pipeline: `baobab_inference_correct` (sound SDD encoding + DISPONTE WMC marginal + bounded size), `sat_decision_polynomial`, `baobab_pipeline_complete` (module and theorem names are historical identifiers). |
 
 ### ALC (Boolean closure)
 

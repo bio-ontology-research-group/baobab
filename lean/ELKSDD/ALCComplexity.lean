@@ -2,7 +2,7 @@
   ELKSDD/ALCComplexity.lean
   ---------------------------
   Complexity bounds for the ALC saturation calculus and for the
-  grounding step of the moose-SROIQ method.
+  grounding step of the baobab-SROIQ method.
 
   The standard upper bounds in the literature are:
 
@@ -214,7 +214,7 @@ theorem transitive_grounding_size_bound (d : Nat) :
 -- ============================================================
 -- 5.  ExpTime upper bound (combined statement)
 --
---     The total propositional theory size produced by the moose-SROIQ
+--     The total propositional theory size produced by the baobab-SROIQ
 --     compiler on an ALCHOQ ontology of subconcept-signature size
 --     ``s`` and active domain ``d`` is bounded by a polynomial in
 --     ``s`` and ``d`` whose degree is controlled by the maximum

@@ -55,7 +55,7 @@
   All theorems audit-clean — only Lean foundation axioms.
 -/
 
-import ELKSDD.MOOSE
+import ELKSDD.BAOBAB
 
 namespace ELKSDD
 namespace ELpp

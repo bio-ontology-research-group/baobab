@@ -1592,8 +1592,8 @@ namespace ELKSDD
 -- ============================================================
 -- Python ↔ Lean parity manifest.
 -- For each SROIQ feature now emitted as a native DL-clause by the
--- Python `moose.sroiq.normalisation` (so that it flows through
--- `moose.sroiq.cb_saturation` rather than a grounder hook), the
+-- Python `baobab.sroiq.normalisation` (so that it flows through
+-- `baobab.sroiq.cb_saturation` rather than a grounder hook), the
 -- corresponding Lean soundness theorem lives in
 -- `ELKSDD.SROIQPythonParity`.  Each must close under
 -- `[propext, Classical.choice, Quot.sound]`.

@@ -1,16 +1,16 @@
 /-
-  ELKSDD/MOOSE.lean
+  ELKSDD/BAOBAB.lean
   -----------------
-  *Bow-tied paper-citation theorems for the MOOSE inference pipeline.*
+  *Bow-tied paper-citation theorems for the BAOBAB inference pipeline.*
 
-  This module assembles the end-to-end formal results of the MOOSE
+  This module assembles the end-to-end formal results of the BAOBAB
   pipeline into single-statement theorems suitable for direct citation
   from the paper.  Each theorem is *unconditional* (no free hypotheses)
   and audit-clean (only Lean foundation axioms).
 
   Citation index.
 
-    * `moose_inference_correct` — the bow-tied end-to-end correctness
+    * `baobab_inference_correct` — the bow-tied end-to-end correctness
       theorem: there exists a verified compiled SDD that
         (a) soundly encodes the Sat-query (`SDDEncodesQuery`),
         (b) computes the DISPONTE distribution-semantics marginal
@@ -22,7 +22,7 @@
       a finite list of size at most `|Sub(O)|²` decides
       Sat-derivability on bounded named atoms.
 
-    * `moose_pipeline_complete` — combined statement: Saturation +
+    * `baobab_pipeline_complete` — combined statement: Saturation +
       polynomial Sat decision + verified SDD + DISPONTE
       correspondence in a single packaged theorem.
 
@@ -68,7 +68,7 @@ open SDD SCC Normalize
 -- (1) End-to-end inference correctness
 -- ============================================================
 
-/-- **MOOSE inference correctness theorem.**
+/-- **BAOBAB inference correctness theorem.**
 
     For every OWL 2 EL ontology `O` and Sat-query `(C, D)`, there
     exists a verified compiled SDD that simultaneously:
@@ -83,7 +83,7 @@ open SDD SCC Normalize
           worst-case Shannon-tree count, A6).
 
     The witness is `compileSat O C D`. -/
-theorem moose_inference_correct (O : Ontology) (C D : Concept) :
+theorem baobab_inference_correct (O : Ontology) (C D : Concept) :
     ∃ tree : Tree (DispAtom O),
       (∀ M : World O, model tree M ↔ Sat (selectedAxioms O M) C D) ∧
       (∀ w : DispAtom O → Bool → Nat, SDD.wmc tree w = disponteWMC O C D w) ∧
@@ -106,7 +106,7 @@ theorem moose_inference_correct (O : Ontology) (C D : Concept) :
       (a) `|L| ≤ |Sub(O)|²` (polynomial saturation bound);
       (b) `(C, D) ∈ L ↔ Sat O C D` for any `C, D ∈ Sub(O)`.
 
-    This is the polynomial-time *decision* component of the MOOSE
+    This is the polynomial-time *decision* component of the BAOBAB
     inference pipeline.  The probabilistic-marginal component (WMC
     over the SDD) has Shannon-tree exponential worst-case size;
     polynomial bounds via vtree-aware compilation are folklore
@@ -125,9 +125,9 @@ theorem sat_decision_polynomial (O : Ontology) :
 -- (3) Combined complexity decomposition
 -- ============================================================
 
-/-- **MOOSE inference pipeline — complete factorisation.**
+/-- **BAOBAB inference pipeline — complete factorisation.**
 
-    For every OWL 2 EL ontology `O` and query `(C, D)`, the MOOSE
+    For every OWL 2 EL ontology `O` and query `(C, D)`, the BAOBAB
     inference pipeline factors as:
 
       (1) **Saturation** + **polynomial Sat decision**: a list of
@@ -140,7 +140,7 @@ theorem sat_decision_polynomial (O : Ontology) :
 
     Components compose: Sat decision and SDD-model coincide on every
     world; the SDD's WMC is the DISPONTE marginal. -/
-theorem moose_pipeline_complete (O : Ontology) (C D : Concept) :
+theorem baobab_pipeline_complete (O : Ontology) (C D : Concept) :
     -- (1) Saturation + polynomial Sat decision.
     (∃ L : List (Concept × Concept),
         L.length ≤ (numSubexprs O) ^ 2 ∧
@@ -152,18 +152,18 @@ theorem moose_pipeline_complete (O : Ontology) (C D : Concept) :
         (∀ M : World O, model tree M ↔ Sat (selectedAxioms O M) C D) ∧
         (∀ w : DispAtom O → Bool → Nat, SDD.wmc tree w = disponteWMC O C D w) ∧
         size tree = 2 ^ (O.length + 1) - 1) :=
-  ⟨sat_decision_polynomial O, moose_inference_correct O C D⟩
+  ⟨sat_decision_polynomial O, baobab_inference_correct O C D⟩
 
 -- ============================================================
 -- (4) SCC compositionality at the Sat level
 -- ============================================================
 
-/-- **MOOSE SCC compositional theorem (Sat level).**
+/-- **BAOBAB SCC compositional theorem (Sat level).**
 
     Under disjoint signatures and consistent O₂, Sat-derivability over
     the joint ontology `O₁ ++ O₂` reduces to Sat-derivability over the
     relevant SCC `O₁` alone, for queries in `O₁`'s signature.  This is
-    the Sat-level statement of MOOSE's per-SCC factorization.
+    the Sat-level statement of BAOBAB's per-SCC factorization.
 
     Combined with `wmc_compileSat_eq_disponteWMC`, the per-SCC
     `compileSat O₁ C D` and the joint `compileSat (O₁ ++ O₂) C D`
@@ -218,7 +218,7 @@ theorem scc_sat_factor_symm
   exact scc_sat_factor hO₂_nf hO₁_nf hO₂_safe hO₁_safe hdisj.symm
         hcons hC_nf hD_nf hC hD
 
-/-- **MOOSE SCC summary theorem.**
+/-- **BAOBAB SCC summary theorem.**
 
     For an OWL 2 EL ontology decomposed into two SCC-disjoint
     components `O₁ ++ O₂` (consistent O₂, queries in O₁'s
@@ -228,7 +228,7 @@ theorem scc_sat_factor_symm
       (i) Sat over the joint `O₁ ++ O₂` ↔ Sat over `O₁` alone
           (`scc_sat_factor`).
       (ii) The verified compiled SDD `compileSat O₁ C D` is correct
-           and has the DISPONTE correspondence (cited from MOOSE.(1)).
+           and has the DISPONTE correspondence (cited from BAOBAB.(1)).
       (iii) The Sat-level reduction lifts to the algorithmic level:
             the per-SCC SDD encodes the same query as the joint SDD
             (modulo the world-weight contributions of the irrelevant
@@ -242,7 +242,7 @@ theorem scc_sat_factor_symm
     factorization (which would yield `disponteWMC (O₁ ++ O₂) C D = c
     · disponteWMC O₁ C D` for some `O₂`-dependent constant `c`).
     The Sat-level statement (i) is unconditional. -/
-theorem moose_scc_summary
+theorem baobab_scc_summary
     {O₁ O₂ : Ontology}
     (hO₁_nf : OntologyNominalFree O₁) (hO₂_nf : OntologyNominalFree O₂)
     (hO₁_safe : RangeChainSafe O₁) (hO₂_safe : RangeChainSafe O₂)
@@ -258,7 +258,7 @@ theorem moose_scc_summary
         (∀ w : DispAtom O₁ → Bool → Nat, SDD.wmc tree w = disponteWMC O₁ C D w) ∧
         size tree = 2 ^ (O₁.length + 1) - 1) :=
   ⟨scc_sat_factor hO₁_nf hO₂_nf hO₁_safe hO₂_safe hdisj hcons hC_nf hD_nf hC hD,
-   moose_inference_correct O₁ C D⟩
+   baobab_inference_correct O₁ C D⟩
 
 -- ============================================================
 -- (5) Multi-component SCC factorization (k SCCs)
@@ -351,7 +351,7 @@ theorem joint_consistent_pair
   · exact h₁_cons h₁
   · exact h₂_cons h₂
 
-/-- **MOOSE k-component SCC factorization theorem.**
+/-- **BAOBAB k-component SCC factorization theorem.**
 
     Given `k+1` ontologies (one "relevant" `Otop` containing the
     query's signature, plus `k` other components in `Os` with
@@ -486,7 +486,7 @@ theorem scc_sat_factor_k
 -- when an `rchain R₁ R₂ S` axiom co-exists with a `range T E` axiom
 -- on a rinc-ancestor T of S.  When the ontology has no role chains
 -- (which is the case for all the experimental ontologies in the
--- MOOSE paper — MNIST onto, Pizza\"iolo), the precondition is
+-- BAOBAB paper — MNIST onto, Pizza\"iolo), the precondition is
 -- vacuously satisfied.
 --
 -- This section provides a `NoRoleChain` predicate that is strictly
@@ -512,7 +512,7 @@ def NoRoleChain (O : Ontology) : Prop :=
 /-- An ontology has no range axioms.  Also strictly stronger than
     `RangeChainSafe`: with no range axioms, the conclusion
     `Axiom.range T E ∉ O` is universally true.  This is the more
-    practically common case (e.g. the MNIST ontology in the MOOSE
+    practically common case (e.g. the MNIST ontology in the BAOBAB
     paper has a role chain but no range axioms). -/
 def NoRangeAxiom (O : Ontology) : Prop :=
   ∀ T E, Axiom.range T E ∉ O
@@ -554,7 +554,7 @@ theorem scc_sat_factor_no_chain
 /-- **Range-free corollary of `scc_sat_factor`.**
 
     For ontologies without range axioms (which includes both the
-    MNIST and Pizza\"iolo ontologies in the MOOSE experiments —
+    MNIST and Pizza\"iolo ontologies in the BAOBAB experiments —
     the former has a role chain but no ranges, the latter has
     neither), the Sat-level SCC factorisation holds without
     requiring the user to verify range-chain safety. -/
@@ -576,12 +576,12 @@ theorem scc_sat_factor_no_range
 -- Audit
 -- ============================================================
 
-#print axioms moose_inference_correct
+#print axioms baobab_inference_correct
 #print axioms sat_decision_polynomial
-#print axioms moose_pipeline_complete
+#print axioms baobab_pipeline_complete
 #print axioms scc_sat_factor
 #print axioms scc_sat_factor_symm
-#print axioms moose_scc_summary
+#print axioms baobab_scc_summary
 #print axioms joint_consistent_pair
 #print axioms scc_sat_factor_k
 #print axioms RangeChainSafe_of_NoRoleChain

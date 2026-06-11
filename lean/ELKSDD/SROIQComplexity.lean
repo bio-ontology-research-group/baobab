@@ -10,7 +10,7 @@
   * The consequence-based saturation of Tena Cucala et al. (DPhil
     2021) is in single-exponential time *per slice* and decides
     SROIQ entailment with the unified-slice closure.
-  * The Python `moose.sroiq.cb_saturation` engine bounds variable
+  * The Python `baobab.sroiq.cb_saturation` engine bounds variable
     arity and role-body length dynamically from the input clause
     shapes; the worst-case pool size is bounded by a polynomial in
     `|Σ|^a` where `Σ` is the subconcept signature and `a` the

@@ -7,7 +7,7 @@
   The propositional / role-axis ALC and ALCHOQ rules are inherited via
   `ofAlchoq`.  The new SROIQ-specific rules in this file are exactly the
   *consequence-based* role-axis rules that the Python grounder (in
-  `moose/sroiq/grounding.py`) realises at ground time:
+  `baobab/sroiq/grounding.py`) realises at ground time:
 
   * role inclusion `r ⊑ s`,
   * role chain `r₁ ∘ r₂ ⊑ s` (binary chain),

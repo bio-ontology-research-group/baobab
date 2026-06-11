@@ -3,12 +3,12 @@
   ---------------
   Layer 6 of the full-algorithm proof: signature-based factorization
   of the EL_⊥^+ closure — the algorithmic content of the SCC
-  decomposition step in MOOSE.
+  decomposition step in BAOBAB.
 
   THIS IS THE NOVEL CONTRIBUTION beyond the per-extractor encoding:
   it shows that when an ontology decomposes into signature-disjoint
   components, the closure factors *exactly* into per-component
-  closures.  The MOOSE algorithm exploits this by partitioning the
+  closures.  The BAOBAB algorithm exploits this by partitioning the
   ontology along strongly-connected-component boundaries of the
   predicate dependency graph and compiling per-SCC SDDs.
 
@@ -365,7 +365,7 @@ theorem gci_in_O₁_atoms_implies_in_O₁
 -- ============================================================
 -- For atomic concepts A, B in O₁'s signature, the hard direction
 -- of the factorization holds.  This is the SCC compositionality
--- specialisation that the MOOSE algorithm exploits for the
+-- specialisation that the BAOBAB algorithm exploits for the
 -- atomic-subsumption queries it generates.
 
 -- ============================================================
@@ -1022,7 +1022,7 @@ theorem Sat_factor_refined {O₁ O₂ : Ontology}
 -- pairwise-disjoint signatures, then by induction on k the
 -- atomic factorization gives k-component compositionality.
 --
--- For the MOOSE algorithm:  the SCCs of the predicate dependency
+-- For the BAOBAB algorithm:  the SCCs of the predicate dependency
 -- graph form exactly such a partition (each SCC's signature is
 -- closed under derivation, and SCCs across the topological DAG
 -- have disjoint signatures by maximality of the SCC).

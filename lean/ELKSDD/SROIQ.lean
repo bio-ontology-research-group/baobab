@@ -8,7 +8,7 @@
   * Transitive, symmetric, asymmetric, reflexive, irreflexive,
     inverse, functional, disjoint roles;
   * Role-axis lifting lemmas matching the structural transformations
-    performed by `moose.sroiq.grounding`.
+    performed by `baobab.sroiq.grounding`.
 
   We give the *semantic correctness* of each ground-time expansion as
   an `iff`-style theorem.  The Python grounder emits ground clauses;

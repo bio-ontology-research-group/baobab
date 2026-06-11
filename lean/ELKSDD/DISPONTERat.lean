@@ -43,7 +43,7 @@
   `Classical.choice`, `Quot.sound`).  No Mathlib.
 -/
 
-import ELKSDD.MOOSE
+import ELKSDD.BAOBAB
 
 namespace ELKSDD
 namespace ELpp
@@ -283,7 +283,7 @@ theorem wmc_compileSat_eq_disponteWMC_rat (O : Ontology) (C D : Concept)
   rw [Perm_foldr_add_eq_fn_rat _ _ _ hPerm]
   rfl
 
-/-- **Clean restatement.**  The MOOSE inference pipeline computes the
+/-- **Clean restatement.**  The BAOBAB inference pipeline computes the
     rational DISPONTE marginal for every weight function. -/
 theorem compileSat_disponte_correspondence_rat (O : Ontology) (C D : Concept) :
     ∀ w : DispAtom O → Bool → Rat,

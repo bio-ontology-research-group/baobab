@@ -33,11 +33,24 @@ lean/                  Lean 4 development (ELKSDD/), foundation-only audited pro
 
 Requires Python >= 3.11.
 
+Using [`uv`](https://docs.astral.sh/uv/) (recommended — provisions Python 3.11 and installs
+in one step):
+
 ```sh
-python -m venv .venv && . .venv/bin/activate
-pip install -e .          # torch, torchvision, pysdd, py-horned-owl, numpy, pillow
+uv venv --python 3.11 .venv && . .venv/bin/activate
+uv pip install -e .       # torch, torchvision, pysdd, py-horned-owl, numpy, pillow
 export PYTHONPATH=$PWD
 ```
+
+Or with the standard library `venv` + `pip` (Python 3.11 must already be on PATH):
+
+```sh
+python3.11 -m venv .venv && . .venv/bin/activate
+pip install -e .
+export PYTHONPATH=$PWD
+```
+
+Every command below assumes this environment is activated and `PYTHONPATH=$PWD` is set.
 
 ## Data (image experiments only)
 
@@ -45,16 +58,48 @@ export PYTHONPATH=$PWD
   point `MNIST_DIR` at a directory containing `MNIST/raw/`.
 * **Pizzaiolo** (Bourguin & Lewandowski 2023, CC-BY-4.0) is not redistributed here.
   Download the dataset zip from <https://doi.org/10.5281/zenodo.10165941>, unzip it, and
-  point `PIZZAIOLO_DIR` at the resulting `pizzaiolo_dataset/` (the directory containing
-  `csv/` and `images/`), or place that folder at the repository root.
+  point the pizza driver at the resulting `pizzaiolo_dataset/` (the directory containing
+  `csv/` and `images/`) in one of two ways: export `PIZZAIOLO_DIR=/path/to/pizzaiolo_dataset`,
+  or pass `--data-root /path/to/pizzaiolo_dataset` on the command line. The driver exits with
+  an explicit message if neither is set.
+
+## Quick check (≈2 minutes, CPU-only)
+
+Three fast, self-contained checks to confirm the install works and the headline results
+hold, before launching the full multi-seed runs. None needs a GPU or any manual dataset
+download (MNIST is fetched automatically).
+
+```sh
+# 1. Compiler + per-axiom analysis — deterministic, no training (~5 s).
+#    Reproduces paper Table 8: prints "Total & 52 & 110 & 40 & 12 & 0",
+#    i.e. 12 of 52 axioms (23%) leave ProbLog's Horn fragment.
+python -m baobab.nesy.sroiq_deepproblog_iface | tail -3
+
+# 2. End-to-end perception pipeline — one seed, default size (~90 s on CPU).
+#    Reproduces the paper's headline MNIST-SROIQ numbers:
+#      circuit: atoms=114 ... ; #RS ... = 5
+#      grounded wmc  : digit~0.99  viol~0.02  ece~0.00   (Independent digit~0.16)
+#      rs       wmc  : digit~0.19  viol~0.82             (#RS=5, constraint can't break it)
+python experiments/run_mnist_sroiq.py --seed 0 --out /tmp/check_mnist.json
+
+# 3. (Optional, slower) Lean proofs — a green build IS the proof; see "Lean 4" below.
+( cd lean && lake exe cache get && lake build )
+```
+
+A first-run CUDA warning (`CUDA initialization: ... Setting the available devices to be
+zero`) is harmless — the drivers fall back to CPU automatically. To force CPU and silence
+the GPU probe entirely, pass `--device cpu`.
 
 ## Reproduce the paper experiments
 
 Each driver compiles the SDD once, trains the Independent / WMC (and, where applicable,
-BEARS-WMC / JustWMC) variants over five seeds, and writes a JSON result file under
-`experiments/results/`. The committed `results/*_multiseed.json` are the reference runs
-behind the paper tables; aggregate them with
-`python experiments/aggregate_image_results.py`.
+BEARS-WMC / JustWMC) variants over five seeds, and writes one JSON result file per seed.
+Fresh runs land in `experiments/results/` (created automatically on first write); the
+repository-root `results/` holds the committed reference per-seed and `*_multiseed.json`
+runs behind the paper tables. Aggregate per-seed files into mean ± std tables with
+`python experiments/aggregate_image_results.py`, which searches `experiments/results/`
+first (your fresh runs) and falls back to `results/` (the committed reference), writing
+each `<prefix>_multiseed.json` next to the seed files it found.
 
 ### Real-image perception (paper Table, Section 6.1)
 
@@ -135,9 +180,21 @@ user axioms.
 
 ```sh
 cd lean
-lake exe cache get        # fetch Mathlib build cache
-lake build                # toolchain pinned in lean-toolchain
+lake exe cache get        # fetch prebuilt Mathlib .olean cache (avoids recompiling Mathlib)
+lake build                # builds the whole development; toolchain pinned in lean-toolchain
 ```
+
+A successful `lake build` is the proof of correctness: it fails on any `sorry` or type
+error, and the `#print axioms` statements collected in `ELKSDD/Audit.lean` print each
+audited theorem's axiom dependencies as `info:` lines during the build. To re-print just
+the audit, build that module alone and read its output:
+
+```sh
+lake build ELKSDD.Audit    # every audited theorem lists {propext, Classical.choice, Quot.sound}
+```
+
+No network access is needed beyond `lake exe cache get`; the build is otherwise hermetic
+under the pinned toolchain.
 
 ## Notes
 

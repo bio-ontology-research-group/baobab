@@ -250,12 +250,12 @@ theorem disponteWMCRat_uniform_scc_factor
 -- Chain-free corollary
 -- ============================================================
 --
--- See `MOOSE.scc_sat_factor_no_chain` for the rationale.  The same
+-- See `BAOBAB.scc_sat_factor_no_chain` for the rationale.  The same
 -- corollary at the WMC level: chain-free ontologies (no rchain
 -- axioms) admit closed-form WMC SCC factorisation under uniform
 -- weights without the user needing to verify range-chain safety.
 -- `NoRoleChain` and `RangeChainSafe_of_NoRoleChain` are defined in
--- `MOOSE` and reused here transitively via `DISPONTERat`.
+-- `BAOBAB` and reused here transitively via `DISPONTERat`.
 
 /-- **Chain-free corollary of `disponteWMCRat_uniform_scc_factor`.**
 

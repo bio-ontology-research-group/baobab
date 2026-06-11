@@ -38,7 +38,7 @@
   Mathlib.
 -/
 
-import ELKSDD.MOOSE
+import ELKSDD.BAOBAB
 
 namespace ELKSDD
 namespace ELpp

@@ -2,7 +2,7 @@
   ELKSDD/SROIQPythonParity.lean
   ------------------------------
   Parity manifest between the Python SROIQ consequence-based
-  saturation (`moose.sroiq.cb_saturation` + `moose.sroiq.normalisation`)
+  saturation (`baobab.sroiq.cb_saturation` + `baobab.sroiq.normalisation`)
   and the Lean formalisation.
 
   Background: as of the SROIQ-completion commit on the Python side,
@@ -243,8 +243,8 @@ theorem inverseFunctional_python_clause_sound (R : Nat) :
 -- ============================================================
 
 /-- Headline manifest.  For every SROIQ feature that the Python
-    `moose.sroiq.normalisation` now emits as a native DL-clause
-    (and therefore that `moose.sroiq.cb_saturation` saturates
+    `baobab.sroiq.normalisation` now emits as a native DL-clause
+    (and therefore that `baobab.sroiq.cb_saturation` saturates
     over without grounder-hook intervention), there is a Lean
     theorem in this module witnessing semantic soundness:
 

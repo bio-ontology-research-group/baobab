@@ -47,7 +47,7 @@
   -------------------------------------------------------------
 
   Combined with the closure-size bound (paper Theorem T1, Lean
-  `elk_closure_size_bound` in `Moose/Prior.lean`) on the *enumerated*
+  `elk_closure_size_bound` in `Baobab/Prior.lean`) on the *enumerated*
   closure list `Sat O = atomEnum O ++ linkEnum O ++ reflEnum O`, the
   time-stamped fixpoint terminates after at most `|Sat O|` iterations
   — each iteration adds at least one new atom, and the closure is
