@@ -1,7 +1,7 @@
 {
   "seed": 1,
   "n_atoms": 59,
-  "sdd_size": 763,
+  "sdd_size": 620,
   "epochs": 5,
   "independent": {
     "topping_acc": 0.94,

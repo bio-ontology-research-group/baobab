@@ -1,0 +1,22 @@
+{
+  "seed": 1,
+  "n_atoms": 66,
+  "sdd_size": 53080,
+  "model_count": 10899456000,
+  "independent": {
+    "n_examples": 64,
+    "topping_acc": 0.99609375,
+    "pizza_class_acc": 0.4140625,
+    "latent_acc": 0.5298295454545454,
+    "constraint_violation_rate": 1.0,
+    "mean_wmc": 6.664166703078342e-25
+  },
+  "wmc": {
+    "n_examples": 64,
+    "topping_acc": 0.7643229166666666,
+    "pizza_class_acc": 0.75,
+    "latent_acc": 0.5710227272727273,
+    "constraint_violation_rate": 0.0,
+    "mean_wmc": 0.5199715439230204
+  }
+}

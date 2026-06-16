@@ -27,7 +27,8 @@ HERE = Path(__file__).resolve().parent
 SEARCH_DIRS = [HERE / "results", HERE.parent / "results"]
 
 # canonical multiseed filenames used by the committed reference results
-OUT_NAMES = {"pf": "pizza_frag", "mdj": "mnist_disjunction"}
+OUT_NAMES = {"pf": "pizza_frag", "mdj": "mnist_disjunction",
+             "pizza_sroiq": "pizza"}
 
 
 def _mean_std(xs):
@@ -104,3 +105,4 @@ if __name__ == "__main__":
     aggregate("mnist_rs", ["independent", "wmc"], regimes=["grounded", "rs"])
     aggregate("pf", ["independent", "wmc"])
     aggregate("mdj", ["independent", "deepproblog", "justwmc", "anchored"])
+    aggregate("pizza_sroiq", ["independent", "wmc"])

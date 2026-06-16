@@ -3,30 +3,30 @@
   "bayes_nll": 4.1588830833596715,
   "n_rs": 4,
   "epochs": 20,
-  "digit_sdd": 8891,
-  "gender_sdd": 3360,
+  "digit_sdd": 7912,
+  "gender_sdd": 3507,
   "independent": {
-    "digit_acc": 0.9925,
-    "gender_nll": 6.9314718055993785,
+    "digit_acc": 0.9935,
+    "gender_nll": 6.931471805599374,
     "mode_tv": 0.99609375,
     "gender_ece": 0.0
   },
   "deepproblog": {
-    "digit_acc": 0.9925,
-    "gender_nll": 6.361491306708265,
-    "mode_tv": 0.9930928415288934,
+    "digit_acc": 0.9935,
+    "gender_nll": 6.125854344220655,
+    "mode_tv": 0.9912575078164144,
     "gender_ece": 0.0
   },
   "justwmc": {
-    "digit_acc": 0.9925,
-    "gender_nll": 6.872210839009108,
-    "mode_tv": 0.99428310449423,
-    "gender_ece": 0.09372151778578892
+    "digit_acc": 0.9935,
+    "gender_nll": 6.755557919032887,
+    "mode_tv": 0.9896093550440811,
+    "gender_ece": 0.10333604284490287
   },
   "anchored": {
     "digit_acc": 0.9925,
-    "gender_nll": 4.166224764360462,
-    "mode_tv": 0.01818353411558745,
-    "gender_ece": 2.056670689309925e-08
+    "gender_nll": 4.165297630568447,
+    "mode_tv": 0.015905833349328817,
+    "gender_ece": 2.2448754521953163e-08
   }
 }

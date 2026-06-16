@@ -1,27 +1,27 @@
 {
   "seed": 0,
   "n_atoms": 114,
-  "sdd_size": 9532,
+  "sdd_size": 9396,
   "model_count": 5318180864,
   "keep_p": 0.5,
-  "epochs": 12,
+  "epochs": 8,
   "n_rs": 5,
   "grounded": {
     "independent": {
-      "property_acc": 0.991875,
-      "digit_acc": 0.062,
-      "latent_acc": 0.3488,
-      "violation": 0.689,
-      "mean_wmc": 7.442660551366236e-30,
-      "concept_ece": 0.46823647274971003
+      "property_acc": 0.991125,
+      "digit_acc": 0.158,
+      "latent_acc": 0.292,
+      "violation": 0.752,
+      "mean_wmc": 6.362295223105147e-30,
+      "concept_ece": 0.5369888906121254
     },
     "wmc": {
-      "property_acc": 0.993625,
-      "digit_acc": 0.9905,
-      "latent_acc": 0.9958,
-      "violation": 0.019,
-      "mean_wmc": 9.81039485758022e-29,
-      "concept_ece": 0.001296467417478499
+      "property_acc": 0.99075,
+      "digit_acc": 0.99,
+      "latent_acc": 0.9957,
+      "violation": 0.02,
+      "mean_wmc": 9.671422372057961e-29,
+      "concept_ece": 0.0023740890741348174
     }
   },
   "rs": {
@@ -30,16 +30,16 @@
       "digit_acc": 0.1965,
       "latent_acc": 0.559,
       "violation": 1.0,
-      "mean_wmc": 5.9950764272718835e-30,
-      "concept_ece": 0.04567131639122968
+      "mean_wmc": 5.995086442107594e-30,
+      "concept_ece": 0.04567179461121562
     },
     "wmc": {
-      "property_acc": 0.57625,
-      "digit_acc": 0.1915,
-      "latent_acc": 0.6858,
-      "violation": 0.745,
-      "mean_wmc": 3.4331768166718793e-29,
-      "concept_ece": 0.13190471882224078
+      "property_acc": 0.570875,
+      "digit_acc": 0.1965,
+      "latent_acc": 0.699,
+      "violation": 0.822,
+      "mean_wmc": 3.4280834253037555e-29,
+      "concept_ece": 0.1266001430273056
     }
   }
 }

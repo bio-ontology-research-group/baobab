@@ -25,7 +25,7 @@ baobab/                 Python package (compiler + differentiable-WMC training l
   ontologies/el/       deterministic Pizzaiolo type/topping/property profiles
 el_to_sdd.py           EL ontology helper imported by the Pizzaiolo profiles
 experiments/           benchmark drivers + ontologies (*.ofn) + metrics
-results/               reference 5-seed outputs of every paper table (*_multiseed.json)
+results/               reference 10-seed outputs of every paper table (*_multiseed.json)
 lean/                  Lean 4 development (ELKSDD/), foundation-only audited proofs
 ```
 
@@ -79,7 +79,7 @@ python -m baobab.nesy.sroiq_deepproblog_iface | tail -3
 #    Reproduces the paper's headline MNIST-SROIQ numbers:
 #      circuit: atoms=114 ... ; #RS ... = 5
 #      grounded wmc  : digit~0.99  viol~0.02  ece~0.00   (Independent digit~0.16)
-#      rs       wmc  : digit~0.19  viol~0.82             (#RS=5, constraint can't break it)
+#      rs       wmc  : digit~0.20  viol~0.82             (#RS=5, constraint can't break it)
 python experiments/run_mnist_sroiq.py --seed 0 --out /tmp/check_mnist.json
 
 # 3. (Optional, slower) Lean proofs — a green build IS the proof; see "Lean 4" below.
@@ -93,7 +93,7 @@ the GPU probe entirely, pass `--device cpu`.
 ## Reproduce the paper experiments
 
 Each driver compiles the SDD once, trains the Independent / WMC (and, where applicable,
-BEARS-WMC / JustWMC) variants over five seeds, and writes one JSON result file per seed.
+BEARS-WMC / JustWMC) variants over ten seeds, and writes one JSON result file per seed.
 Fresh runs land in `experiments/results/` (created automatically on first write); the
 repository-root `results/` holds the committed reference per-seed and `*_multiseed.json`
 runs behind the paper tables. Aggregate per-seed files into mean ± std tables with
@@ -109,24 +109,24 @@ each `<prefix>_multiseed.json` next to the seed files it found.
 #   grounded (#RS=1): succ + Number + 50% parity revealed -> digits recovered.
 #   under-determined (#RS=5): succ + Number only -> 5 cyclic relabelings, a
 #                             real-image reasoning shortcut the constraint can't break.
-for s in 0 1 2 3 4; do
+for s in 0 1 2 3 4 5 6 7 8 9; do
   python experiments/run_mnist_sroiq.py --seed $s \
     --out experiments/results/mnist_rs_seed$s.json
 done
-#   grounded  Independent: digit 0.16  WMC: digit 0.99 viol 0.02 ECE 0.00
-#   under-det Independent: digit 0.20  WMC: digit 0.19 viol 0.82 ECE 0.14 (#RS=5)
+#   grounded  Independent: digit 0.25  WMC: digit 0.99 viol 0.02 ECE 0.00
+#   under-det Independent: digit 0.20  WMC: digit 0.18 viol 0.78 ECE 0.15 (#RS=5)
 
 # Pizza-fragment — real ResNet on Pizzaiolo images through a genuine ROLE-BASED
 # SROIQ fragment (hasTopping + Veg/NonVeg/Spicy defined by exists/forall/complement).
 # The full shipped Pizzaiolo OWL ontology (hasTopping, 90 existentials) does NOT
 # compile to an SDD; this 2-topping fragment compiles via the grounder's domain/range
 # role pruning + equality gating + closed-qualified-existential biconditional.
-for s in 0 1 2 3; do
+for s in 0 1 2 3 4 5 6 7 8 9; do
   python experiments/run_pizza_frag.py --seed $s --epochs 5 \
     --out experiments/results/pf_seed$s.json
 done
-#   Independent: topping 0.95  property 0.42 (chance)  violation 0.97
-#   WMC        : topping 0.92  property 0.90           violation 0.07
+#   Independent: topping 0.95  property 0.45 (chance)  violation 0.89
+#   WMC        : topping 0.93  property 0.92           violation 0.06
 ```
 
 ### MNIST-Disjunction — reasoning-shortcut calibration (paper Table 3)
@@ -135,19 +135,22 @@ done
 # RS-genuine on real images: three individuals, real MNIST digits recovered through
 # a 114-atom digit circuit, plus an image-free gender attribute whose latents admit
 # four equiprobable Theta-consistent modes (#RS=4) under a 69-atom gender circuit.
-for s in 0 1 2 3 4; do
+for s in 0 1 2 3 4 5 6 7 8 9; do
   python experiments/run_mnist_disjunction.py --seed $s --epochs 20 \
     --out experiments/results/mdj_seed$s.json
 done
 #   digit accuracy 0.99 on every method; gender latent NLL (Bayes-optimal 4.16):
-#   Independent 6.93 ; single-WMC (SL / conditioned DPL) 6.36 ; learned-mixture
-#   JustWMC 7.02 +/- 0.46 (mode-collapsed, TV 0.99)
+#   Independent 6.93 ; single-WMC (SL / conditioned DPL) 6.13 ; learned-mixture
+#   JustWMC 6.69 +/- 0.43 (mode-collapsed, TV 0.99)
 #   justification-anchored JustWMC 4.17, mode-coverage TV 0.02 (Bayes-optimal, no
 #   seed variance)
 
-# Synthetic single-individual Pizza control (appendix).
-python experiments/run_pizza_sroiq.py
-#   Independent pizza 0.45 latent 0.43 (viol 1.0) ; WMC pizza 0.75 latent 0.59 (viol 0.0)
+# Synthetic single-individual Pizza control (appendix, ten seeds).
+for s in 0 1 2 3 4 5 6 7 8 9; do
+  python experiments/run_pizza_sroiq.py --seed $s \
+    --out experiments/results/pizza_sroiq_seed$s.json
+done
+#   Independent pizza 0.44 latent 0.43 (viol 1.0) ; WMC pizza 0.75 latent 0.58 (viol 0.0)
 ```
 
 ### DeepProbLog size comparison (paper Table 8)

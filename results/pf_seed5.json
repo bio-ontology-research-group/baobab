@@ -1,0 +1,16 @@
+{
+  "seed": 5,
+  "n_atoms": 59,
+  "sdd_size": 749,
+  "epochs": 5,
+  "independent": {
+    "topping_acc": 0.955,
+    "property_acc": 0.5238888888888888,
+    "violation": 0.915
+  },
+  "wmc": {
+    "topping_acc": 0.9108333333333334,
+    "property_acc": 0.8955555555555555,
+    "violation": 0.07
+  }
+}
